@@ -291,7 +291,7 @@ def extract_synaxarion(service_texts: list) -> str | None:
 CITATION_PATTERN = re.compile(
     r"The\s+[Rr]eading\b[^\n(]*?(?:according to|is from|from)\s+"
     r"(?P<source>[^\n(]+?)\s*\n?\s*"
-    r"\((?P<verses>[0-9][0-9:,;\-–\s]*)\)\.?",
+    r"\((?P<verses>[0-9][0-9:,;\-–\s]*|[Aa]\s+composite[^)]+)\)\.?",
     re.IGNORECASE,
 )
 LET_US_ATTEND_PATTERN = re.compile(r"Let us attend\.?\s*", re.IGNORECASE)
@@ -322,6 +322,8 @@ def simplify_book_name(source_desc: str) -> str:
         return m.group(1).strip()
     if re.search(r"acts of the apostles", d, re.IGNORECASE):
         return "Acts"
+    if re.search(r"wisdom of solomon", d, re.IGNORECASE):
+        return "Wisdom of Solomon"
     ordinal = ""
     om = re.search(r"\b(first|second|third)\b", d, re.IGNORECASE)
     if om:
@@ -395,8 +397,10 @@ def extract_service_text_readings(service_texts: list, existing_readings: list) 
             if sig in seen_signatures:
                 continue
             seen_signatures.add(sig)
+            book = simplify_book_name(citation["source"])
+            verses_fmt = f"({verses[0].lower() + verses[1:]})" if re.match(r"(?i)a\s+composite", verses) else verses
             results.append({
-                "display": f"{simplify_book_name(citation['source'])} {verses}",
+                "display": f"{book} {verses_fmt}".strip(),
                 "text": citation["text"],
                 "source_label": entry["label"],
             })

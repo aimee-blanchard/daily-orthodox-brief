@@ -838,3 +838,12 @@
   .sync-replace { margin-top: 0.8rem; font-size: 0.9rem; }
   .sync-replace summary { cursor: pointer; color: var(--accent); margin-bottom: 0.5rem; }
   .sync-fine { font-size: 0.75rem; line-height: 1.4; color: var(--ink-faint); margin: 0.7rem 0 0; }
+
+  /* Appointed readings (e.g. Vespers paremias) listed at the top of that text. */
+  .service-readings { margin: 0 0 1rem; padding: 0.75rem 0.9rem; background: rgba(255,255,255,0.04); border: 1px solid var(--rule); border-radius: 10px; }
+  .service-readings h3 { margin: 0 0 0.45rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+  .service-readings ol { margin: 0; padding-left: 1.15rem; }
+  .service-readings li { margin: 0 0 0.55rem; }
+  .service-readings li:last-child { margin-bottom: 0; }
+  .service-readings .reading-text { margin: 0.25rem 0 0; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; }
+  .text-chip { white-space: nowrap; }
