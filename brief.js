@@ -332,11 +332,16 @@
             '<p>Text isn&rsquo;t available inline for this one.</p>' +
             (it.pdf_url ? '<a href="' + esc(it.pdf_url) + '" target="_blank" rel="noopener">Open PDF &rarr;</a>' : "") +
             "</div>";
-        return '<div class="service-text-panel" data-group="' + esc(groupId) + '" data-index="' + i + '" hidden>' + body + "</div>";
+        return '<div class="service-text-panel" data-group="' + esc(groupId) + '" data-index="' + i + '" data-view="service"' +
+          (it.hasReadings ? ' data-has-readings="1"' : '') + ' hidden>' + body + "</div>";
       })
       .join("");
     return (
-      '<div class="text-switch" data-group="' + esc(groupId) + '"><div class="text-chips" role="tablist" aria-label="Choose a text">' + chips + "</div></div>" +
+      '<div class="text-switch" data-group="' + esc(groupId) + '"><div class="text-chips" role="tablist" aria-label="Choose a text">' + chips + "</div>" +
+      '<div class="view-toggle" data-group="' + esc(groupId) + '" role="tablist" aria-label="Service or readings" hidden>' +
+      '<button type="button" class="view-toggle-btn is-on" role="tab" data-view="service" aria-selected="true">Service</button>' +
+      '<button type="button" class="view-toggle-btn" role="tab" data-view="readings" aria-selected="false">Readings</button>' +
+      "</div></div>" +
       '<p class="text-switch-prompt" data-group="' + esc(groupId) + '">Tap a text above to open it.</p>' +
       '<div class="service-text-scroll">' + panels + "</div>"
     );
@@ -645,6 +650,37 @@
     return v.split("\n").filter(function (l) { return l.replace(/[\u2022\s]/g, ""); }).join("\n").trim();
   }
 
+  /* Appointed readings for one service: lessons taken from that text
+     (Vespers paremias, an Orthros gospel), not the opening psalm, which is
+     already the service. Divine Liturgy also gets the day's epistle and
+     gospel; those aren't tagged with a service name. */
+  function appointedReadings(lit, label) {
+    var all = (lit && lit.readings) || [];
+    var mine = [];
+    var seen = {};
+    function add(r) {
+      if (!r || /^Psalm\s/i.test(r.display || "")) return;
+      var k = r.display || "";
+      if (seen[k]) return;
+      seen[k] = 1;
+      mine.push(r);
+    }
+    all.forEach(function (r) { if (r.source_label === label) add(r); });
+    if (/divine liturgy/i.test(label || "")) all.forEach(function (r) { if (!r.source_label) add(r); });
+    return mine;
+  }
+
+  function readingsViewHtml(readings) {
+    var list = readings.map(function (r, i) {
+      return '<article class="reading-block" data-reading="' + i + '"><p class="reading-label">' +
+        esc(r.display) + "</p>" +
+        (r.text ? '<p class="reading-text">' + esc(r.text) + "</p>" : "") +
+        "</article>";
+    }).join("");
+    return '<div class="svc-view svc-view-readings" hidden><div class="svc-readings">' +
+      '<h2 class="svc-readings-title">Readings at this service</h2>' + list + "</div></div>";
+  }
+
   function renderServicesPageBody(lit, dateStr) {
     var texts = orderedServiceTexts(lit);
     var apoly = parishApolytikionFor(lit, dateStr);
@@ -653,16 +689,11 @@
       if (!s.text) return { label: s.label, displayLabel: displayLabel, pdf_url: s.pdf_url };
       var storageKey = "serviceProgress:" + dateStr + ":" + s.label;
       var html = renderCheckableBody(s.text, storageKey, s.label, lit, apoly);
-      var serviceReadings = ((lit && lit.readings) || []).filter(function (r) {
-        return r.source_label === s.label && !/^Psalm\s/i.test(r.display || "");
-      });
+      var serviceReadings = appointedReadings(lit, s.label);
       if (serviceReadings.length) {
-        var list = serviceReadings.map(function (r) {
-          return "<li><strong>" + esc(r.display) + "</strong>" + (r.text ? '<p class="reading-text">' + esc(r.text) + "</p>" : "") + "</li>";
-        }).join("");
-        html = '<div class="service-readings"><h3>Readings at this service</h3><ol>' + list + "</ol></div>" + html;
+        html = '<div class="svc-view svc-view-service">' + html + "</div>" + readingsViewHtml(serviceReadings);
       }
-      return { label: s.label, displayLabel: displayLabel, html: html };
+      return { label: s.label, displayLabel: displayLabel, html: html, hasReadings: serviceReadings.length > 0 };
     });
     serviceOrder = texts.map(function (s) { return s.label; });
     return '<section class="card svc-page">' + renderTextChooser("service", items) + "</section>";
@@ -850,6 +881,28 @@
     DoxySync.renderStatus();
   }
 
+  // Service | Readings. The service is the default whenever a text is opened.
+  // Each side keeps the scroll place TextScroll already stores for that text.
+  function applyServiceView(panel, view) {
+    if (!panel) return;
+    var has = panel.getAttribute("data-has-readings") === "1";
+    if (!has) view = "service";
+    panel.setAttribute("data-view", view);
+    var service = panel.querySelector(".svc-view-service");
+    var readings = panel.querySelector(".svc-view-readings");
+    if (service) service.hidden = view === "readings";
+    if (readings) readings.hidden = view !== "readings";
+    var toggle = document.querySelector('.view-toggle[data-group="' + panel.getAttribute("data-group") + '"]');
+    if (toggle) {
+      toggle.hidden = !has;
+      toggle.querySelectorAll(".view-toggle-btn").forEach(function (b) {
+        var on = has && b.getAttribute("data-view") === view;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+  }
+
   function wireTextChoosers() {
     document.querySelectorAll(".text-switch").forEach(function (sw) {
       var group = sw.getAttribute("data-group");
@@ -859,11 +912,24 @@
       if (sec) sec.addEventListener("cs-toggle", function () { setTimeout(measure, 0); });
       window.addEventListener("resize", measure);
       measure();
+      var toggle = sw.querySelector(".view-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function (e) {
+          var btn = e.target.closest(".view-toggle-btn");
+          if (!btn || btn.getAttribute("aria-selected") === "true") return;
+          var panel = document.querySelector('.service-text-panel[data-group="' + group + '"]:not([hidden])');
+          if (!panel || panel.getAttribute("data-has-readings") !== "1") return;
+          if (PAGE === "services") TextScroll.save(true);
+          applyServiceView(panel, btn.getAttribute("data-view"));
+          measure();
+          if (PAGE === "services") TextScroll.restore();
+        });
+      }
       sw.addEventListener("click", function (e) {
         var chip = e.target.closest(".text-chip");
         if (!chip) return;
         var idx = chip.getAttribute("data-index");
-        if (PAGE === "services") TextScroll.save();
+        if (PAGE === "services") TextScroll.save(true);
         sw.querySelectorAll(".text-chip").forEach(function (c) {
           var on = c === chip;
           c.classList.toggle("active", on);
@@ -878,6 +944,7 @@
         // Start the newly chosen text at its top (Resume jumps to her place).
         var scroller = sw.closest(".cs-body");
         var panel = document.querySelector('.service-text-panel[data-group="' + group + '"][data-index="' + idx + '"]');
+        applyServiceView(panel, "service");
         if (scroller && panel) scroller.scrollTop = Math.max(0, panel.offsetTop - scroller.offsetTop - sw.offsetHeight);
         measure();
         // services.html: pick up this text where she left it (top if never opened).
@@ -889,17 +956,22 @@
   /* Per-text scroll memory on services.html (Aimee, Nov 2026: "when I switch
      between service texts, it picks up where I left off"). Keyed by date +
      chip label in localStorage (`serviceTextScroll:<date>:<label>`), so it
-     survives reloads. The spot is stored as the first line visible under the
-     pinned header + chips + search bar ({para, off}), with a pixel fallback, so
-     it holds even if fonts or notes shift the layout. Resume (last checked
-     line) and search jumps are explicit jumps: they just scroll, and the
-     place they land is remembered like any other scroll. */
+     survives reloads. The Readings side of the same text uses that key plus
+     `:readings`. The spot is stored as the first line visible under the
+     pinned header + chips + search bar ({para, off}, or {reading, off} on
+     the readings side), with a pixel fallback, so it holds even if fonts or
+     notes shift the layout. Resume (last checked line) and search jumps are
+     explicit jumps: they just scroll, and the place they land is remembered
+     like any other scroll. */
   var TextScroll = (function () {
-    var restoring = 0, timer = null, userMoved = false;
+    var restoring = 0, timer = null, userMoved = false, gen = 0;
     function activePanel() { return document.querySelector(".svc-page .service-text-panel:not([hidden])"); }
     function key(panel) {
       var chip = document.querySelector('.text-chip[data-index="' + panel.getAttribute("data-index") + '"]');
-      return chip && currentDate ? "serviceTextScroll:" + currentDate + ":" + chip.textContent : null;
+      if (!chip || !currentDate) return null;
+      var k = "serviceTextScroll:" + currentDate + ":" + chip.textContent;
+      if (panel.getAttribute("data-view") === "readings") k += ":readings";
+      return k;
     }
     // Bottom edge of everything pinned at the top (page header, chips, search bar).
     function coverBottom(panel) {
@@ -910,23 +982,39 @@
       });
       return y;
     }
-    function save() {
+    function save(force) {
       var panel = activePanel();
-      if (!panel || restoring) return;
+      if (!panel || (restoring && !force)) return;
       var k = key(panel);
       if (!k) return;
       var top = coverBottom(panel), rec = { y: Math.round(window.scrollY - (panel.getBoundingClientRect().top + window.scrollY)) };
-      var lines = panel.querySelectorAll(".checkable-line[data-para]");
-      for (var i = 0; i < lines.length; i++) {
-        var r = lines[i].getBoundingClientRect();
-        if (r.height && r.bottom > top + 1) { rec.para = +lines[i].getAttribute("data-para"); rec.off = Math.round(r.top - top); break; }
+      if (panel.getAttribute("data-view") === "readings") {
+        var blocks = panel.querySelectorAll(".svc-view-readings .reading-block");
+        for (var b = 0; b < blocks.length; b++) {
+          var rb = blocks[b].getBoundingClientRect();
+          if (rb.height && rb.bottom > top + 1) { rec.reading = b; rec.off = Math.round(rb.top - top); break; }
+        }
+      } else {
+        var lines = panel.querySelectorAll(".checkable-line[data-para]");
+        for (var i = 0; i < lines.length; i++) {
+          var r = lines[i].getBoundingClientRect();
+          if (r.height && r.bottom > top + 1) { rec.para = +lines[i].getAttribute("data-para"); rec.off = Math.round(r.top - top); break; }
+        }
       }
       if (window.scrollY < 2) rec = { top: true };
       try { localStorage.setItem(k, JSON.stringify(rec)); } catch (e) {}
     }
     function apply(panel, rec) {
       if (!rec || rec.top) { window.scrollTo(0, 0); return; }
-      var line = rec.para != null ? panel.querySelector('.checkable-line[data-para="' + rec.para + '"]') : null;
+      if (panel.getAttribute("data-view") === "readings" && rec.reading != null) {
+        var block = panel.querySelectorAll(".svc-view-readings .reading-block")[rec.reading];
+        if (block && block.getBoundingClientRect().height) {
+          window.scrollTo(0, window.scrollY + block.getBoundingClientRect().top - coverBottom(panel) - (rec.off || 0));
+          return;
+        }
+      }
+      var line = rec.para != null && panel.getAttribute("data-view") !== "readings"
+        ? panel.querySelector('.checkable-line[data-para="' + rec.para + '"]') : null;
       if (line && line.getBoundingClientRect().height) {
         window.scrollTo(0, window.scrollY + line.getBoundingClientRect().top - coverBottom(panel) - (rec.off || 0));
       } else if (rec.y != null) {
@@ -936,14 +1024,19 @@
     function restore() {
       var panel = activePanel();
       if (!panel) return;
+      var my = ++gen;
+      var view = panel.getAttribute("data-view") || "service";
       var k = key(panel), rec = null;
       try { rec = k && JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {}
-      restoring++; userMoved = false;
+      restoring = 1; userMoved = false;
       apply(panel, rec);
       // Settle once more after late layout (fonts, measured sticky heights),
-      // unless she has started scrolling herself.
-      setTimeout(function () { if (!userMoved && activePanel() === panel) apply(panel, rec); }, 250);
-      setTimeout(function () { restoring--; }, 450);
+      // unless she has started scrolling herself or switched views.
+      setTimeout(function () {
+        if (my !== gen || userMoved || activePanel() !== panel || (panel.getAttribute("data-view") || "service") !== view) return;
+        apply(panel, rec);
+      }, 250);
+      setTimeout(function () { if (my === gen) restoring = 0; }, 450);
     }
     function onScroll() {
       if (restoring) return;
