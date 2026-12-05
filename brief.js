@@ -41,6 +41,37 @@
     return formatISODate(d);
   }
 
+  // The calendar date in America/Chicago, used if data/index.json is stale
+  // (the daily fetch last ran 2026-11-28, leaving "today" stuck).
+  function clockToday() {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+  function chicagoHour() {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+    var h = parts.filter(function (p) { return p.type === "hour"; })[0];
+    return h ? parseInt(h.value, 10) : 0;
+  }
+  function effectiveToday() {
+    var clock = clockToday();
+    if (index && index.available_dates && index.available_dates.indexOf(clock) !== -1) return clock;
+    return index && index.today ? index.today : clock;
+  }
+
+  /* Vespers (and Litia, which follows it at a vigil) is served the evening
+     before its liturgical day. Antiochian lists those texts on the evening's
+     calendar page; we say so on the chip, e.g. "Great Vespers, Saturday
+     evening, for Sunday, December 6". */
+  function serviceDisplayLabel(label, dateStr) {
+    if (!/vespers|litia|artoklasia/i.test(label || "")) return label;
+    dateStr = dateStr || renderDate;
+    if (!dateStr) return label;
+    var fd = friendlyDate(dateStr);
+    var next = addDays(dateStr, 1);
+    var nd = friendlyDate(next);
+    var nextShort = parseISODate(next).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+    return label + ", " + fd.weekday + " evening, for " + nd.weekday + ", " + nextShort;
+  }
+
   function friendlyDate(dateStr) {
     var d = parseISODate(dateStr);
     var weekday = d.toLocaleDateString(undefined, { weekday: "long" });
@@ -266,7 +297,7 @@
     if (!lit || !lit.readings || !lit.readings.length) return "";
     var blocks = lit.readings
       .map(function (r) {
-        var source = r.source_label ? '<span class="reading-source">from ' + esc(r.source_label) + "</span>" : "";
+        var source = r.source_label ? '<span class="reading-source">from ' + esc(serviceDisplayLabel(r.source_label, renderDate)) + "</span>" : "";
         return (
           '<div class="reading-block"><p class="reading-label">' +
           esc(r.display) +
@@ -288,7 +319,7 @@
     var chips = items
       .map(function (it, i) {
         return '<button type="button" class="text-chip" role="tab" aria-selected="false" data-group="' + esc(groupId) +
-          '" data-index="' + i + '">' + esc(it.label) + "</button>";
+          '" data-index="' + i + '" data-label="' + esc(it.label) + '">' + esc(it.displayLabel || it.label) + "</button>";
       })
       .join("");
     var panels = items
@@ -558,6 +589,19 @@
      (she follows the Full Outline; the Variables are the reference). */
   function orderedServiceTexts(lit) {
     var list = (lit && lit.service_texts ? lit.service_texts : []).slice();
+    var evening = [];
+    var rest = [];
+    list.forEach(function (s) {
+      if (/vespers|litia|artoklasia/i.test(s.label || "")) evening.push(s);
+      else rest.push(s);
+    });
+    // Litia follows Vespers at a vigil, so Vespers first among the evening texts.
+    evening.sort(function (a, b) {
+      var av = /vespers/i.test(a.label) ? 0 : 1;
+      var bv = /vespers/i.test(b.label) ? 0 : 1;
+      return av - bv;
+    });
+    list = evening.concat(rest);
     var fi = -1, vi = -1;
     list.forEach(function (s, i) {
       if (/full outline/i.test(s.label)) fi = i;
@@ -579,7 +623,7 @@
       '<section class="card cs cs-link-card" data-cs="services">' +
       '<a class="cs-bar cs-link" href="services.html?d=' + esc(dateStr) + '" target="_blank" rel="opener" aria-label="Open the service texts in a new tab">' +
       '<span class="cs-titles"><span class="cs-title">Service Texts</span><span class="cs-meta">' +
-      esc(texts.map(function (s) { return s.label; }).join(" · ")) + "</span>" +
+      esc(texts.map(function (s) { return serviceDisplayLabel(s.label, dateStr); }).join(" · ")) + "</span>" +
       '<span class="cs-notes-count" data-date="' + esc(dateStr) + '">' + notesCountText(dateStr) + "</span></span>" +
       '<span class="cs-open" aria-hidden="true">&#8599;</span></a></section>'
     );
@@ -605,9 +649,20 @@
     var texts = orderedServiceTexts(lit);
     var apoly = parishApolytikionFor(lit, dateStr);
     var items = texts.map(function (s) {
-      if (!s.text) return s;
+      var displayLabel = serviceDisplayLabel(s.label, dateStr);
+      if (!s.text) return { label: s.label, displayLabel: displayLabel, pdf_url: s.pdf_url };
       var storageKey = "serviceProgress:" + dateStr + ":" + s.label;
-      return { label: s.label, html: renderCheckableBody(s.text, storageKey, s.label, lit, apoly) };
+      var html = renderCheckableBody(s.text, storageKey, s.label, lit, apoly);
+      var serviceReadings = ((lit && lit.readings) || []).filter(function (r) {
+        return r.source_label === s.label && !/^Psalm\s/i.test(r.display || "");
+      });
+      if (serviceReadings.length) {
+        var list = serviceReadings.map(function (r) {
+          return "<li><strong>" + esc(r.display) + "</strong>" + (r.text ? '<p class="reading-text">' + esc(r.text) + "</p>" : "") + "</li>";
+        }).join("");
+        html = '<div class="service-readings"><h3>Readings at this service</h3><ol>' + list + "</ol></div>" + html;
+      }
+      return { label: s.label, displayLabel: displayLabel, html: html };
     });
     serviceOrder = texts.map(function (s) { return s.label; });
     return '<section class="card svc-page">' + renderTextChooser("service", items) + "</section>";
@@ -769,7 +824,7 @@
       close();
       goTo(ySel.value + "-" + mSel.value + "-" + dSel.value);
     });
-    document.getElementById("dpToday").addEventListener("click", function () { close(); goTo(index.today); });
+    document.getElementById("dpToday").addEventListener("click", function () { close(); goTo(effectiveToday()); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); }, { once: true });
   }
 
@@ -790,7 +845,7 @@
     var todayBtn = document.getElementById("todayBtn");
     if (prevBtn) prevBtn.addEventListener("click", function () { var d = stepAvailable(dateStr, -1); if (d) goTo(d); });
     if (nextBtn) nextBtn.addEventListener("click", function () { var d = stepAvailable(dateStr, 1); if (d) goTo(d); });
-    if (todayBtn) todayBtn.addEventListener("click", function () { goTo(index.today); });
+    if (todayBtn) todayBtn.addEventListener("click", function () { goTo(effectiveToday()); });
     wireDatePicker(dateStr);
     DoxySync.renderStatus();
   }
@@ -1582,7 +1637,7 @@
     html += renderMiniFastingCalendar(dateStr);
     html += renderNavBar(dateStr);
 
-    if (dateStr !== index.today) {
+    if (dateStr !== effectiveToday()) {
       html += '<button class="today-btn" id="todayBtn">Back to today</button>';
     }
 
@@ -1610,7 +1665,7 @@
     currentDate = dateStr;
     wireNavBar(dateStr);
     if (window.Catechism) {
-      window.Catechism.mount(document.getElementById("catechismSlot"), { dateStr: dateStr, today: index.today, events: day.events });
+      window.Catechism.mount(document.getElementById("catechismSlot"), { dateStr: dateStr, today: effectiveToday(), events: day.events });
     }
   }
 
@@ -1728,7 +1783,7 @@
     currentDate = dateStr;
     if (page === "catechism" && window.Catechism) {
       window.Catechism.mount(document.getElementById("catechismSlot"), {
-        dateStr: dateStr, today: index.today, events: day.events,
+        dateStr: dateStr, today: effectiveToday(), events: day.events,
         view: new URLSearchParams(location.search).get("view") || null,
       });
     }
@@ -1770,11 +1825,14 @@
     var choiceKey = "serviceTextChoice:" + dateStr;
     var chips = [].slice.call(document.querySelectorAll(".text-chip"));
     var saved = localStorage.getItem(choiceKey);
-    var pick = chips.filter(function (c) { return c.textContent === saved; })[0] ||
-      chips.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || chips[0];
+    var pick = chips.filter(function (c) { return (c.getAttribute("data-label") || c.textContent) === saved; })[0];
+    if (!pick && chicagoHour() >= 15) {
+      pick = chips.filter(function (c) { return /vespers/i.test(c.getAttribute("data-label") || ""); })[0];
+    }
+    if (!pick) pick = chips.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || chips[0];
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest(".text-chip");
-      if (c) localStorage.setItem(choiceKey, c.textContent);
+      if (c) localStorage.setItem(choiceKey, c.getAttribute("data-label") || c.textContent);
     });
     TextScroll.wire();
     if (pick) pick.click(); // restores that text's saved spot (top if new)
@@ -1804,7 +1862,7 @@
   Promise.all(ready)
     .then(function () {
       var q = new URLSearchParams(location.search).get("d") || "";
-      startDate = (/^\d{4}-\d{2}-\d{2}$/.test(q) && index.available_dates.indexOf(q) !== -1) ? q : index.today;
+      startDate = (/^\d{4}-\d{2}-\d{2}$/.test(q) && index.available_dates.indexOf(q) !== -1) ? q : effectiveToday();
       return loadDay(startDate);
     })
     .then(function (day) {
