@@ -25,17 +25,10 @@ jobs:
       - name: Skip if this is just a health-recheck and everything's already fine
         id: healthcheck
         run: |
+          # Also run when 'today' is stale, even if the last run was otherwise healthy
+          # (the 11:00 UTC job was missed from 2026-11-29 through 2026-12-05).
           if [ "${{ github.event.schedule }}" = "0 */2 * * *" ] && \
-             python3 -c "
-import json,sys
-from datetime import datetime
-from zoneinfo import ZoneInfo
-d=json.load(open('data/index.json'))
-today=datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
-# Also run when 'today' is stale, even if the last run was otherwise healthy
-# (the 11:00 UTC job was missed from 2026-11-29 through 2026-12-05).
-sys.exit(0 if all(d['status'].values()) and d.get('today')==today else 1)
-"; then
+             python3 -c "import json,sys; from datetime import datetime; from zoneinfo import ZoneInfo; d=json.load(open('data/index.json')); today=datetime.now(ZoneInfo('America/Chicago')).date().isoformat(); sys.exit(0 if all(d['status'].values()) and d.get('today')==today else 1)"; then
             echo "All sources were healthy as of the last run -- skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
