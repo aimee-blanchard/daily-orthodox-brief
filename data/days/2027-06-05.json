@@ -1,0 +1,46 @@
+{
+  "date": "2027-06-05",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "5Th Saturday After Pascha"
+    ],
+    "saints": [
+      "The Holy Hieromartyr Dorotheus",
+      "Bishop of Tyre",
+      "Holy Martyrs Nicandrus",
+      "Gorgus and Apollonus and Those with Them",
+      "Christophoros & Konon the Martyrs of Rome"
+    ],
+    "summary_title": "The Holy Hieromartyr Dorotheus, Bishop of Tyre, Holy Martyrs Nicandrus, Gorgus and Apollonus and Those with Them, Christophoros & Konon the Martyrs of Rome",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 15:35-41",
+        "text": "IN THOSE DAYS, Paul and Barnabas remained in Antioch, teaching and preaching the word of the Lord, with many others also. And after some days Paul said to Barnabas, 'Come, let us return and visit the brethren in every city where we proclaimed the word of the Lord, and see how they are. ' And Barnabas wanted to take with them John called Mark. But Paul thought best not to take with them one who had withdrawn from them in Pamphylia, and had not gone with them to the work. And there arose a sharp contention, so that they separated from each other; Barnabas took Mark with him and sailed away to Cyprus, but Paul chose Silas and departed, being commended by the brethren to the grace of the Lord. And he went through Syria and Cilicia, strengthening the churches."
+      },
+      {
+        "display": "John 10:27-38",
+        "text": "The Lord said to the Jews who came to him, \"My sheep hear my voice, and I know them, and they follow me; and I give them eternal life, and they shall never perish, and no one shall snatch them out of my hand. My Father, who has given them to me, is greater than all, and no one is able to snatch them out of the Father's hand. I and the Father are one. The Jews took up stones again to stone him. Jesus answered them, \"I have shown you many good works from the Father; for which of these do you stone me?\" The Jews answered him, \"It is not for a good work that we stone you but for blasphemy; because you, being a man, make yourself God.\" Jesus answered them, \"Is it not written in your law, 'I said, you are gods?' If he called them gods to whom the word of God came (and scripture cannot be broken), do you say of him whom the Father consecrated and sent into the world, 'You are blaspheming, ' because I said, 'I am the Son of God'? If I am not doing the works of my Father, then do not believe me; but if I do them, even though you do not believe me, believe my works, that you may know and understand that the Father is in me and I am in the Father."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": [
+    {
+      "title": "Great Vespers",
+      "start": "2027-06-05 17:00:00",
+      "end": "2027-06-05 18:00:00",
+      "url": "https://www.constantinehelen.com/event/great-vespers/2027-06-05/"
+    }
+  ]
+}

@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-12-05T17:40:00.359690-06:00",
-  "today": "2026-12-05",
+  "generated_at": "2026-12-06T01:02:34.706360-06:00",
+  "today": "2026-12-06",
   "available_dates": [
-    "2026-05-29",
-    "2026-05-30",
-    "2026-05-31",
-    "2026-06-01",
-    "2026-06-02",
-    "2026-06-03",
-    "2026-06-04",
-    "2026-06-05",
     "2026-06-06",
     "2026-06-07",
     "2026-06-08",
@@ -368,20 +360,28 @@
     "2027-05-27",
     "2027-05-28",
     "2027-05-29",
-    "2027-05-30"
+    "2027-05-30",
+    "2027-05-31",
+    "2027-06-01",
+    "2027-06-02",
+    "2027-06-03",
+    "2027-06-04",
+    "2027-06-05",
+    "2027-06-06",
+    "2027-06-07"
   ],
   "last_successful": {
-    "liturgical": "2026-12-05T17:40:00.359690-06:00",
-    "parish_events": "2026-11-28T12:39:19.443978-06:00",
-    "bulletin": "2026-11-28T12:39:19.443978-06:00",
-    "fasting_calendar": "2026-11-28T12:39:19.443978-06:00",
-    "prayer_list": "2026-11-28T12:39:19.443978-06:00",
-    "fasting_data": "2026-11-28T12:39:19.443978-06:00"
+    "liturgical": "2026-12-06T01:02:34.706360-06:00",
+    "parish_events": "2026-12-06T01:02:34.706360-06:00",
+    "bulletin": "2026-12-06T01:02:34.706360-06:00",
+    "fasting_calendar": "2026-12-06T01:02:34.706360-06:00",
+    "prayer_list": "2026-12-06T01:02:34.706360-06:00",
+    "fasting_data": "2026-12-06T01:02:34.706360-06:00"
   },
   "links": {
     "parish_calendar": "https://www.constantinehelen.com/calendar/",
-    "bulletin_pdf": "https://www.constantinehelen.com/wp-content/uploads/2026/11/SCH-BW-Bulletin-11-29-2026-1.pdf",
-    "bulletin_posted": "2026-11-24T16:35:29",
+    "bulletin_pdf": "https://www.constantinehelen.com/wp-content/uploads/2026/12/SCH-BW-Bulletin-12-6-2026.pdf",
+    "bulletin_posted": "2026-12-04T16:35:16",
     "fasting_calendar_pdf": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2026%20Fasting%20Calendar.pdf"
   },
   "prayer_list": {
@@ -392,7 +392,9 @@
       "Maram",
       "Thomas",
       "Mary",
-      "Jordan"
+      "Jordan",
+      "Fr. John",
+      "Elaine"
     ],
     "military": [
       "Jack",
@@ -417,7 +419,6 @@
       "Caleb",
       "Myka",
       "Nathaniel",
-      "Emily",
       "Penny",
       "Luke",
       "Christianna",
@@ -457,7 +458,7 @@
       "Scout",
       "Haley"
     ],
-    "source_bulletin_url": "https://www.constantinehelen.com/wp-content/uploads/2026/11/SCH-BW-Bulletin-11-29-2026-1.pdf"
+    "source_bulletin_url": "https://www.constantinehelen.com/wp-content/uploads/2026/12/SCH-BW-Bulletin-12-6-2026.pdf"
   },
   "status": {
     "liturgical_ok": true,

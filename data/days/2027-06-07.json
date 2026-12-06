@@ -1,0 +1,48 @@
+{
+  "date": "2027-06-07",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "6Th Monday After Pascha"
+    ],
+    "saints": [
+      "6Th Monday After Pascha",
+      "The Holy Martyr Theodotus of Ancyra",
+      "Our Righteous Father Panagis (Paisios) Basias",
+      "Tarasios & John the Martyrs",
+      "Sebastian the Wonderworker",
+      "Zenais the Martyr"
+    ],
+    "summary_title": "6Th Monday After Pascha, The Holy Martyr Theodotus of Ancyra, Our Righteous Father Panagis (Paisios) Basias, Tarasios & John the Martyrs, Sebastian the Wonderworker, Zenais the Martyr",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 17:1-9",
+        "text": "IN THOSE DAYS, when the apostles had passed through Amphipolis and Apollonia, they came to Thessalonica, where there was a synagogue of the Jews. And Paul went in, as was his custom, and for three weeks he argued with them from the scriptures, explaining and proving that it was necessary for the Christ to suffer and to rise from the dead, and saying, \"This Jesus, whom I proclaim to you, is the Christ.\" And some of them were persuaded, and joined Paul and Silas; as did a great many of the devout Greeks and not a few of the leading women. But the Jews were jealous, and taking some wicked fellows of the rabble, they gathered a crowd, set the city in an uproar, and attacked the house of Jason, seeking to bring them out to the people. And when they could not find them, they dragged Jason and some of the brethren before the city authorities, crying, \"These men who have turned the world upside down have come here also, and Jason has received them; and they are all acting against the decrees of Caesar, saying that there is another king, Jesus.\" And the people and the city authorities were disturbed when they heard this. And when they had taken security from Jason and the rest, they let them go."
+      },
+      {
+        "display": "John 11:47-54",
+        "text": "At that time, the chief priests and the Pharisees gathered the council, and said, \"What are we to do? For this man performs many signs. If we let him go on thus, every one will believe in him, and the Romans will come and destroy both our place and our nation.\" But one of them, Caiaphas, who was high priest that year, said to them, \"You know nothing at all; you do not understand that it is expedient for you that one man should die for the people, and that the whole nation should not perish.\" He did not say this of his own accord, but being high priest that year he prophesied that Jesus should die for the nation, and not for the nation only, but to gather into one the children of God who are scattered abroad. So from that day on they took counsel how to put him to death. Jesus therefore no longer went about openly among the Jews, but went from there to the country near the wilderness, to a town called Ephraim; and there he stayed with the disciples."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [
+      {
+        "commemoration": "The Holy Martyr Theodotus of Ancyra",
+        "title": "St. Theodotus of Ancyra",
+        "url": "https://www.newadvent.org/cathen/14579a.htm",
+        "excerpt": "Martyr. On 18 May the Roman Martyrology says: \"At Ancyra, in Galatia, the martyr Saint Theodotus and the saintly virgins Thecusa, his aunt, Alexandra, Claudia, Faina, Euphrasia, Matrona, and Julitta\", etc. They are mentioned in all the menologies, and Theodotus has a special feast on 7 June (Nilles, \"Kal. man.\", I, 162, and II, 583). He is patron of innkeepers. Emblems: torches and the sword.",
+        "more": "Martyr. On 18 May the Roman Martyrology says: \"At Ancyra, in Galatia, the martyr Saint Theodotus and the saintly virgins Thecusa, his aunt, Alexandra, Claudia, Faina, Euphrasia, Matrona, and Julitta\", etc. They are mentioned in all the menologies, and Theodotus has a special feast on 7 June (Nilles, \"Kal. man.\", I, 162, and II, 583). He is patron of innkeepers. Emblems: torches and the sword. According to the Acts (Acta SS., May, IV, 147) Theodotus was a married man who kept an inn at Ancyra, the capital of Galatia. He is described as a man very zealous in the performance of his Christian duties, endowed with many virtues, especially charity towards his neighbour. He brought sinners to repentance and strengthened many in their faith during the persecution which Theoctenus, the governor of the province, was carrying on, about 303, in accordance with the edict of Diocletian. The name of a certain Victor is mentioned as one who grew weak in his profession of Christianity and received much encouragement from Theodotus. The governor ordered that all provisions exposed for sale should first be offered to the idols. Theodotus laid in stores of goods and his house became a refuge for the Christians, a hospital for the sick, and a place for Divine worship. At Malos, about five miles from Ancyra, he sought out the body of the martyr, Valens, and gave it Christian burial. Returning to Ancyra he found the Christians in great trouble. The seven virgins mentioned above had been called before the judges and made a valiant profession of their faith; they were then sent to a house of debauchery, but preserved their purity. Then they were obliged to suffer cruel torments and were cast into the sea with stones attached to their bodies. Theodotus succeeded in rescuing the bodies and honourably burying them. In consequence he was arrested, and after many sufferings was killed by the sword; his body was miraculously brought to Malos and there entombed by the priest Fronto. A chapel was built over the grave, and the saint was held in great veneration. The legend is told by Nilus who claims to have been an eye-witness to a great part of what he describes. Ruinart (page 372) places it among his \"Acta sincera et selecta\". Pio Franchi produced a critical edition of the Acts in \"Studi e Testi\" (Rome, 1901). He considered them trustworthy, but later changed his opinion. Delehaye (Anal. Boll., XXII, 320, and XXIII, 478) says: \"The kernel of the legend is a tale narrated by Herodotus, while the existence of the hero of the narrative is not vouched for by any historic document.\""
+      }
+    ],
+    "newadvent_version": 3
+  },
+  "events": []
+}

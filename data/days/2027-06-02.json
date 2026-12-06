@@ -1,35 +1,38 @@
 {
-  "date": "2026-06-02",
+  "date": "2027-06-02",
   "liturgical": {
     "status": "ok",
     "source": "antiochian",
     "feasts": [
-      "1St Tuesday After Pentecost"
+      "5Th Wednesday After Pascha"
     ],
     "saints": [
-      "1St Tuesday After Pentecost",
+      "5Th Wednesday After Pascha",
       "Nicephorus the Confessor",
       "Patriarch of Constantinople",
       "Erasmos of Ochrid & His Companion Martyrs",
       "Demetrios the New Martyr of Philadelphia",
       "Constantine the New Martyr of the Hagarenes"
     ],
-    "summary_title": "1St Tuesday After Pentecost, Nicephorus the Confessor, Patriarch of Constantinople, Erasmos of Ochrid & His Companion Martyrs, Demetrios the New Martyr of Philadelphia, Constantine the New Martyr of the Hagarenes",
+    "summary_title": "5Th Wednesday After Pascha, Nicephorus the Confessor, Patriarch of Constantinople, Erasmos of Ochrid & His Companion Martyrs, Demetrios the New Martyr of Philadelphia, Constantine the New Martyr of the Hagarenes",
     "stories": [],
     "fasting": null,
     "readings": [
       {
-        "display": "St. Paul's Letter to the Romans 1:1-7, 13-17",
-        "text": "Paul, a servant of Jesus Christ, called to be an apostle, set apart for the gospel of God which he promised beforehand through his prophets in the holy scriptures, the gospel concerning his Son, who was descended from David according to the flesh and designated Son of God in power according to the Spirit of holiness by his resurrection from the dead, Jesus Christ our Lord, through whom we have received grace and apostleship to bring about the obedience of faith for the sake of his name among all the nations, including yourselves who are called to belong to Jesus Christ; To all God's beloved in Rome, who are called to be saints: Grace to you and peace from God our Father and the Lord Jesus Christ. I want you to know, brethren, that I have often intended to come to you (but thus far have been prevented), in order that I may reap some harvest among you as well as among the rest of the Gentiles. I am under obligation both to Greeks and to barbarians, both to the wise and to the foolish: so I am eager to preach the gospel to you also who are in Rome. For I am not ashamed of the gospel: it is the power of God for salvation to every one who has faith, to the Jew first and also to the Greek. For in it the righteousness of God is revealed through faith for faith; as it is written, \"The righteous shall live by faith.\""
+        "display": "Acts of the Apostles 13:13-24",
+        "text": "IN THOSE DAYS, Paul and his company set sail from Paphos, and came to Perga in Pamphylia. And John left them and returned to Jerusalem; but they passed on from Perga and came to Antioch of Pisidia. And on the sabbath day they went into the synagogue and sat down. After the reading of the law and the prophets, the rulers of the synagogue sent to them, saying, 'Brethren, if you have any word of exhortation for the people, say it. ' So Paul stood up, and motioning with his hand said: 'Men of Israel, and you that fear God, listen. The God of this people Israel chose our fathers and made the people great during their stay in the land of Egypt, and with uplifted arm he led them out of it. And for about forty years he bore with them in the wilderness. And when he had destroyed seven nations in the land of Canaan, he gave them their land as an inheritance, for about four hundred and fifty years. And after that he gave them judges until Samuel the prophet. Then they asked for a king; and God gave them Saul the son of Kish, a man of the tribe of Benjamin, for forty years. And when he had removed him, he raised up David to be their king; of whom he testified and said, 'I have found in David the son of Jesse a man after my heart, who will do all my will.' Of this man's posterity God has brought to Israel a Savior, Jesus, as he promised. Before his coming John had preached a baptism of repentance to all the people of Israel. '"
       },
       {
-        "display": "Matthew 4:23-25;5:1-13",
-        "text": "At that time, Jesus went about all Galilee, teaching in their synagogues and preaching the gospel of the kingdom and healing every disease and every infirmity among the people. So his fame spread throughout all Syria, and they brought him all the sick, those afflicted with various diseases and pains, demoniacs, epileptics, and paralytics, and he healed them. And great crowds followed him from Galilee and the Dekapolis and Jerusalem and Judea and from beyond the Jordan. Seeing the crowds, he went up on the mountain, and when he sat down his disciples came to him. And he opened his mouth and taught them, saying: Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they shall be comforted. Blessed are the meek, for they shall inherit the earth. Blessed are those who hunger and thirst for righteousness, for they shall be satisfied. Blessed are the merciful, for they shall obtain mercy. Blessed are the pure in heart, for they shall see God. Blessed are the peacemakers, for they shall be called sons of God. Blessed are those who are persecuted for righteousness' sake, for theirs is the kingdom of heaven. Blessed are you when men revile you and persecute you and utter all kinds of evil against you falsely on my account. Rejoice and be glad, for your reward is great in heaven, for so men persecuted the prophets who were before you. You are the salt of the earth; but if salt has lost its taste, how shall its saltness be restored? It is no longer good for anything except to be thrown out and trodden under foot by men."
+        "display": "John 6:5-14",
+        "text": "At that time, Jesus, lifting up his eyes and seeing that a multitude was coming to him, said to Philip, \"How are we to buy bread, so that these people may eat?\" This he said to test him, for he himself knew what he would do. Philip answered him, \"Two hundred denarii would not buy enough bread for each of them to get a little.\" One of his disciples, Andrew, Simon Peter's brother, said to him, \"There is a lad here who has five barley loaves and two fish; but what are they among so many?\" Jesus said, \"Make the people sit down.\" Now there was much grass in the place; so the men sat down, in number about five thousand. Jesus then took the loaves, and when he had given thanks, he distributed them to those who were seated; so also the fish, as much as they wanted. And when they had eaten their fill, he told his disciples, \"Gather up the fragments left over, that nothing may be lost.\" So they gathered them up and filled twelve baskets with fragments from the five barley loaves, left by those who had eaten. When the people saw the sign which he had done, they said, \"This is indeed the prophet who is to come into the world!"
       }
     ],
     "service_texts": [],
     "synaxarion": null,
-    "great_feast": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
     "newadvent": [
       {
         "commemoration": "Nicephorus the Confessor, Patriarch of Constantinople",
@@ -41,5 +44,12 @@
     ],
     "newadvent_version": 3
   },
-  "events": []
+  "events": [
+    {
+      "title": "Teen SOYO Meeting",
+      "start": "2027-06-02 19:00:00",
+      "end": "2027-06-02 20:30:00",
+      "url": "https://www.constantinehelen.com/event/teen-soyo-meeting/2027-06-02/"
+    }
+  ]
 }

@@ -1,0 +1,48 @@
+{
+  "date": "2027-06-03",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "5Th Thursday After Pascha"
+    ],
+    "saints": [
+      "5Th Thursday After Pascha",
+      "Lucillian of Byzantium",
+      "4 Martyred Youths and Paula the Virgin",
+      "Athanasios the Wonderworker",
+      "Kevin",
+      "Abbot of Glendalough"
+    ],
+    "summary_title": "5Th Thursday After Pascha, Lucillian of Byzantium, 4 Martyred Youths and Paula the Virgin, Athanasios the Wonderworker, Kevin, Abbot of Glendalough",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 14:20-28; 15:1-4",
+        "text": "IN THOSE DAYS, Paul went on with Barnabas to Derbe. When they had preached the gospel to that city and had made many disciples, they returned to Lystra and to lconion and to Antioch, strengthening the souls of the disciples, exhorting them to continue in the faith, and saying that through many tribulations we must enter the kingdom of God. And when they had appointed elders for them in every church, with prayer and fasting they committed them to the Lord in whom they believed. Then they passed through Pisidia, and came to Pamphylia. And when they had spoken the word in Perga, they went down to Attalia; and from there they sailed to Antioch, where they had been commended to the grace of God for the work which they had fulfilled. And when they arrived, they gathered the church together and declared all that God had done with them, and how he had opened a door of faith to the Gentiles. And they remained no little time with the disciples. But some men came down from Judea and were teaching the brethren, \"Unless you are circumcised according to the custom of Moses, you cannot be saved.\" And when Paul and Barnabas had no small dissension and debate with them, Paul and Barnabas and some of the others were appointed to go up to Jerusalem to the apostles and the elders about this question. So, being sent on their way by the church, they passed through both Phoenicia and Samaria, reporting the conversion of the Gentiles, and they gave great joy to all the brethren. And when they came to Jerusalem, they were welcomed by the church and the apostles and the elders, and they declared all that God had done with them."
+      },
+      {
+        "display": "John 9:39-10:9",
+        "text": "The Lord said to the Jews who came to him, \"For judgment I came into this world, that those who do not see may see, and that those who see may become blind.\" Some of the Pharisees near him heard this, and they said to him, \"Are we also blind?\" Jesus said to them, \"If you were blind, you would have no guilt; but now that you say, 'We see, ' your guilt remains. Truly, truly, I say to you, he who does not enter the sheepfold by the door but climbs in by another way, that man is a thief and a robber; but he who enters by the door is the shepherd of the sheep. To him the gatekeeper opens; the sheep hear his voice, and he calls his own sheep by name and leads them out. When he has brought out all his own, he goes before them, and the sheep follow him, for they know his voice. A stranger they will not follow, but they will flee from him, for they do not know the voice of strangers.\" This figure Jesus used with them, but they did not understand what he was saying to them. So Jesus again said to them, \"Truly, truly, I say to you, I am the door of the sheep. All who came before me are thieves and robbers; but the sheep did not heed them. I am the door; if any one enters by me, he will be saved, and will go in and out and find pasture."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [
+      {
+        "commemoration": "Kevin, Abbot of Glendalough",
+        "title": "St. Kevin (Coemgen)",
+        "url": "https://www.newadvent.org/cathen/04092c.htm",
+        "excerpt": "Abbot of Glendalough, Ireland, b. about 498, the date being very obscure; d. 3 June, 618; son of Coemlog and Coemell. His name signifies fair-begotten. He was baptized by St. Cronan and educated by St. Petroc, a Briton. From his twelfth year he studied under monks, and eventually embraced the monastic state.",
+        "more": "Abbot of Glendalough, Ireland, b. about 498, the date being very obscure; d. 3 June, 618; son of Coemlog and Coemell. His name signifies fair-begotten. He was baptized by St. Cronan and educated by St. Petroc, a Briton. From his twelfth year he studied under monks, and eventually embraced the monastic state. Subsequently he founded the famous monastery of Glendalough (the Valley of the Two Lakes), the parent of several other monastic foundations. After visiting Sts. Columba, Comgall, and Cannich at Usneach (Usny Hill) in Westmeath, he proceeded to Clonmacnoise, where St. Cieran had died three days before, in 544. Having firmly established his community, he retired into solitude for four years, and only returned to Glendalough at the earnest entreaty of his monks. He belonged to the second order of Irish saints and probably was never a bishop. So numerous were his followers that Glendalough became a veritable city in the desert. His festival is kept throughout Ireland. Glendalough became an episcopal see, but is now incorporated with Dublin. St. Kevin's house and St. Kevin's bed of rock are still to be seen: and the Seven Churches of Glendalough have for centuries been visited by pilgrims."
+      }
+    ],
+    "newadvent_version": 3
+  },
+  "events": []
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2027-05-31",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "5Th Monday After Pascha"
+    ],
+    "saints": [
+      "Hermias the Martyr at Comana",
+      "Eustathios",
+      "Patriarch of Constantinople",
+      "Eusebius and Haralambos the Monk-Martyrs"
+    ],
+    "summary_title": "Hermias the Martyr at Comana, Eustathios, Patriarch of Constantinople, Eusebius and Haralambos the Monk-Martyrs",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 12:12-17",
+        "text": "In those days, Peter went to the house of Mary, the mother of John whose other name was Mark, where many were gathered together and were praying. And when he knocked at the door of the gateway, a maid named Rhoda came to answer. Recognizing Peter's voice, in her joy she did not open the gate but ran and told that Peter was standing at the gate. They said to her, \"You are mad.\" But she insisted that it was so. They said, \"It is his angel!\" But Peter continued knocking; and when they opened, they saw him and were amazed. But motioning to them with his hand to be silent, he described to them how the Lord had brought him out of the prison. And he said, \"Tell this to James and to the brethren.\" Then he departed and went to another place."
+      },
+      {
+        "display": "John 8:42-51",
+        "text": "The Lord said to the Jews who came to him, \"If God were your Father, you would love me, for I proceeded and came forth from God; I came not of my own accord, but he sent me. Why do you not understand what I say? It is because you cannot bear to hear my word. You are of your father the devil, and your will is to do your father's desires. He was a murderer from the beginning, and has nothing to do with the truth, because there is no truth in him. When he lies, he speaks according to his own nature, for he is a liar and the father of lies. But, because I tell the truth, you do not believe me. Which of you convicts me of sin? If I tell the truth, why do you not believe me? He who is of God hears the words of God; the reason why you do not hear them is that you are not of God. The Jews answered him, \"Are we not right in saying that you are a Samaritan and have a demon?\" Jesus answered, \"I have not a demon; but I honor my Father, and you dishonor me. Yet I do not seek my own glory; there is One who seeks it and he will be the judge. Truly, truly, I say to you, if any one keeps my word, he will never see death."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": []
+}
