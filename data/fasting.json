@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-09T19:16:38.061663-06:00",
+ "generated_at": "2026-12-10T00:15:29.243776-06:00",
  "years": {
   "2026": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2026%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-09T19:16:38.061663-06:00"
+   "fetched_at": "2026-12-10T00:15:29.243776-06:00"
   },
   "2027": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2027%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-09T19:16:38.061663-06:00"
+   "fetched_at": "2026-12-10T00:15:29.243776-06:00"
   }
  },
  "levels": {
@@ -482,7 +482,7 @@
   },
   "2026-06-09": {
    "level": "fish",
-   "source": "antiochian_daily"
+   "source": "antiochian_pdf"
   },
   "2026-06-10": {
    "level": "strict",
@@ -1214,7 +1214,7 @@
   },
   "2027-06-11": {
    "level": "wine_oil",
-   "source": "antiochian_pdf"
+   "source": "antiochian_daily"
   },
   "2027-06-16": {
    "level": "wine_oil",
