@@ -1,0 +1,45 @@
+{
+  "date": "2027-06-12",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "6Th Saturday After Pascha"
+    ],
+    "saints": [
+      "Onuphrius of Egypt",
+      "Peter the Athonite",
+      "Holy Martyr Antonine",
+      "John the Soldier of Egypt"
+    ],
+    "summary_title": "Onuphrius of Egypt, Peter the Athonite, Holy Martyr Antonine, John the Soldier of Egypt",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 20:7-12",
+        "text": "IN THOSE DAYS, when the apostles were gathered together to break bread, Paul talked with them, intending to depart on the morrow; and he prolonged his speech until midnight. There were many lights in the upper chamber where we were gathered. And a young man named Euthychos was sitting in the window. He sank into a deep sleep as Paul talked still longer; and being overcome by sleep, he fell down from the third story and was taken up dead. But Paul went down and bent over him, and embracing him said, \"Do not be alarmed, for his life is in him.\" And when Paul had gone up and had broken bread and eaten, he conversed with them a long while, until daybreak, and so departed. And they took the lad away alive, and were not a little comforted."
+      },
+      {
+        "display": "John 14:10-21",
+        "text": "The Lord said to his disciples, \"The words that I say to you I do not speak on my own authority; but the Father who dwells in me does his works. Believe me that I am in the Father and the Father in me; or else believe me for the sake of the works themselves. Truly, truly, I say to you, he who believes in me will also do the works that I do; and greater works than these will he do, because I go to the Father. Whatever you ask in my name, I will do it, that the Father may be glorified in the Son; if you ask anything in my name, I will do it. \"If you love me, you will keep my commandments. And I will pray to the Father, and he will give you another Counselor, to be with you for ever, even the Spirit of truth, whom the world cannot receive, because it neither sees him nor knows him; you know him, for he dwells with you, and will be in you. I will not leave you desolate; I will come to you. Yet a little while, and the world will see me no more, but you will see me; because I live, you will live also. In that day you will know that I am in my Father, and you in me, and I in you. He who has my commandments and keeps them, he it is who loves me; and he who loves me will be loved by my Father, and I will love him and manifest myself to him."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": [
+    {
+      "title": "Great Vespers",
+      "start": "2027-06-12 17:00:00",
+      "end": "2027-06-12 18:00:00",
+      "url": "https://www.constantinehelen.com/event/great-vespers/2027-06-12/"
+    }
+  ]
+}
