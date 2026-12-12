@@ -572,7 +572,7 @@
     var rows = html.join("");
     return (
       '<div class="checkable-body" data-storage-key="' + esc(storageKey) + '" data-service="' + esc(serviceLabel || "") + '">' +
-      '<div class="checkable-header">' +
+      '<div class="checkable-header" data-for="' + esc(storageKey) + '">' +
       '<div class="header-actions">' +
       '<button type="button" class="jump-to-progress" aria-label="Jump to last checked line">&#8617; Resume where I left off</button>' +
       '<button type="button" class="add-note-btn" aria-label="Add a note at the top visible line">&#xFF0B; Note</button>' +
@@ -892,6 +892,7 @@
     var readings = panel.querySelector(".svc-view-readings");
     if (service) service.hidden = view === "readings";
     if (readings) readings.hidden = view !== "readings";
+    showActiveToolbar();
     var toggle = document.querySelector('.view-toggle[data-group="' + panel.getAttribute("data-group") + '"]');
     if (toggle) {
       toggle.hidden = !has;
@@ -940,7 +941,16 @@
         });
         var prompt = document.querySelector('.text-switch-prompt[data-group="' + group + '"]');
         if (prompt) prompt.hidden = true;
-        chip.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (PAGE === "services") {
+          var strip = chip.closest(".text-chips");
+          if (strip) {
+            var cr = chip.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+            // A label longer than the row stays left-aligned so the name is visible.
+            if (cr.width > sr.width) strip.scrollLeft += cr.left - sr.left - 4;
+            else if (cr.left < sr.left) strip.scrollLeft -= sr.left - cr.left + 8;
+            else if (cr.right > sr.right) strip.scrollLeft += cr.right - sr.right + 8;
+          }
+        } else chip.scrollIntoView({ block: "nearest", inline: "nearest" });
         // Start the newly chosen text at its top (Resume jumps to her place).
         var scroller = sw.closest(".cs-body");
         var panel = document.querySelector('.service-text-panel[data-group="' + group + '"][data-index="' + idx + '"]');
@@ -973,21 +983,17 @@
       if (panel.getAttribute("data-view") === "readings") k += ":readings";
       return k;
     }
-    // Bottom edge of everything pinned at the top (page header, chips, search bar).
-    function coverBottom(panel) {
-      var y = 0;
-      [document.getElementById("pageHead"), document.querySelector(".svc-page .text-switch"),
-        panel.querySelector(".checkable-header")].forEach(function (el) {
-        if (el && el.offsetParent) y = Math.max(y, el.getBoundingClientRect().bottom);
-      });
-      return y;
-    }
+    // The text pane is the only scroller. Its top edge is where a line counts
+    // as visible; the menu sits above it and does not cover the text.
+    function scroller() { return document.getElementById("svcScroller"); }
+    function viewTop(sc) { return sc.getBoundingClientRect().top; }
     function save(force) {
       var panel = activePanel();
-      if (!panel || (restoring && !force)) return;
+      var sc = scroller();
+      if (!panel || !sc || (restoring && !force)) return;
       var k = key(panel);
       if (!k) return;
-      var top = coverBottom(panel), rec = { y: Math.round(window.scrollY - (panel.getBoundingClientRect().top + window.scrollY)) };
+      var top = viewTop(sc), rec = { y: Math.round(sc.scrollTop) };
       if (panel.getAttribute("data-view") === "readings") {
         var blocks = panel.querySelectorAll(".svc-view-readings .reading-block");
         for (var b = 0; b < blocks.length; b++) {
@@ -1001,24 +1007,26 @@
           if (r.height && r.bottom > top + 1) { rec.para = +lines[i].getAttribute("data-para"); rec.off = Math.round(r.top - top); break; }
         }
       }
-      if (window.scrollY < 2) rec = { top: true };
+      if (sc.scrollTop < 2) rec = { top: true };
       try { localStorage.setItem(k, JSON.stringify(rec)); } catch (e) {}
     }
     function apply(panel, rec) {
-      if (!rec || rec.top) { window.scrollTo(0, 0); return; }
+      var sc = scroller();
+      if (!sc) return;
+      if (!rec || rec.top) { sc.scrollTop = 0; return; }
       if (panel.getAttribute("data-view") === "readings" && rec.reading != null) {
         var block = panel.querySelectorAll(".svc-view-readings .reading-block")[rec.reading];
         if (block && block.getBoundingClientRect().height) {
-          window.scrollTo(0, window.scrollY + block.getBoundingClientRect().top - coverBottom(panel) - (rec.off || 0));
+          sc.scrollTop += block.getBoundingClientRect().top - viewTop(sc) - (rec.off || 0);
           return;
         }
       }
       var line = rec.para != null && panel.getAttribute("data-view") !== "readings"
         ? panel.querySelector('.checkable-line[data-para="' + rec.para + '"]') : null;
       if (line && line.getBoundingClientRect().height) {
-        window.scrollTo(0, window.scrollY + line.getBoundingClientRect().top - coverBottom(panel) - (rec.off || 0));
+        sc.scrollTop += line.getBoundingClientRect().top - viewTop(sc) - (rec.off || 0);
       } else if (rec.y != null) {
-        window.scrollTo(0, panel.getBoundingClientRect().top + window.scrollY + rec.y);
+        sc.scrollTop = rec.y;
       }
     }
     function restore() {
@@ -1045,9 +1053,12 @@
     }
     function wire() {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      window.addEventListener("scroll", onScroll, { passive: true });
+      var sc = scroller();
+      if (sc) sc.addEventListener("scroll", onScroll, { passive: true });
       ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (ev) {
-        window.addEventListener(ev, function () { userMoved = true; }, { passive: true });
+        (sc || window).addEventListener(ev, function (e) {
+          if (!sc || (e.target && sc.contains(e.target))) userMoved = true;
+        }, { passive: true });
       });
       window.addEventListener("pagehide", function () { clearTimeout(timer); save(); });
       document.addEventListener("visibilitychange", function () { if (document.hidden) { clearTimeout(timer); save(); } });
@@ -1078,7 +1089,8 @@
 
   function wireJumpButtons() {
     document.querySelectorAll(".checkable-body").forEach(function (container) {
-      var btn = container.querySelector(".jump-to-progress");
+      var bar = toolbarFor(container);
+      var btn = bar && bar.querySelector(".jump-to-progress");
       if (!btn) return;
       btn.addEventListener("click", function () {
         var key = container.getAttribute("data-storage-key");
@@ -1090,7 +1102,7 @@
         });
         if (!line) return;
         ensureSectionOpen(line);
-        line.scrollIntoView({ block: "center" });
+        scrollInPane(line);
         line.classList.add("search-current");
         setTimeout(function () { line.classList.remove("search-current"); }, 1500);
       });
@@ -1099,9 +1111,11 @@
 
   function wireTextSearch() {
     document.querySelectorAll(".checkable-body").forEach(function (container) {
-      var input = container.querySelector(".text-search-input");
-      var clearBtn = container.querySelector(".text-search-clear");
-      var countEl = container.querySelector(".text-search-count");
+      var bar = toolbarFor(container);
+      if (!bar) return;
+      var input = bar.querySelector(".text-search-input");
+      var clearBtn = bar.querySelector(".text-search-clear");
+      var countEl = bar.querySelector(".text-search-count");
       var lineEls = container.querySelectorAll(".line-text");
       var matches = [];
       var currentIndex = -1;
@@ -1113,7 +1127,7 @@
         var target = matches[currentIndex];
         ensureSectionOpen(target);
         target.parentElement.classList.add("search-current");
-        target.scrollIntoView({ block: "center" });
+        scrollInPane(target.parentElement || target);
         countEl.textContent = (currentIndex + 1) + " of " + matches.length;
       }
 
@@ -1158,17 +1172,16 @@
       });
       clearBtn.addEventListener("click", function (e) {
         e.preventDefault();
-        var panel = container.closest(".cs-body") || container.closest(".service-text-panel");
-        var panelTop = panel ? panel.scrollTop : 0;
-        var winY = window.scrollY;
+        var sc = servicesScroller();
+        var kept = sc ? sc.scrollTop : window.scrollY;
         input.value = "";
         runSearch();
         input.blur();
         if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-        if (panel) panel.scrollTop = panelTop;
-        window.scrollTo(window.scrollX, winY);
+        if (sc) sc.scrollTop = kept;
+        else window.scrollTo(window.scrollX, kept);
       });
-      container.querySelectorAll(".text-search-nav").forEach(function (btn) {
+      bar.querySelectorAll(".text-search-nav").forEach(function (btn) {
         btn.addEventListener("click", function () {
           goToMatch(currentIndex + parseInt(btn.getAttribute("data-dir"), 10));
         });
@@ -1312,11 +1325,12 @@
         if (marker) { e.preventDefault(); openNoteSheet(dateStr, { id: marker.getAttribute("data-note-id") }); }
       }, true);
 
-      body.querySelector(".add-note-btn").addEventListener("click", function () {
-        // Pin to the first line visible below the sticky header.
-        var panel = body.closest(".service-text-panel");
-        var header = body.querySelector(".checkable-header");
-        var minTop = header.getBoundingClientRect().bottom;
+      var noteBar = toolbarFor(body);
+      var noteBtn = noteBar && noteBar.querySelector(".add-note-btn");
+      if (noteBtn) noteBtn.addEventListener("click", function () {
+        // Pin to the first line visible in the text pane.
+        var sc = servicesScroller();
+        var minTop = sc ? sc.getBoundingClientRect().top : 0;
         var target = null;
         body.querySelectorAll(".checkable-rows .checkable-line").forEach(function (row) {
           if (target) return;
@@ -1844,10 +1858,98 @@
   /* Section pages: "← Back to brief", the title and the date stay pinned at
      the top while the page scrolls (Aimee, Nov 2026). Its height goes into
      --page-head-h so the chips, search header and lesson picker stack under it. */
-  function pageHead(title, fd, dateStr) {
+  function pageHead(title, fd, dateStr, withMenu) {
+    var back = '<a class="back-link" id="backToBrief" href="' + esc(briefHref(dateStr)) + '">&larr; Back to brief</a>';
+    var menuBtn = withMenu
+      ? '<button type="button" class="menu-toggle" id="menuToggle" aria-expanded="true" aria-controls="svcMenu"><span class="menu-toggle-label">Menu</span><span class="menu-chevron" aria-hidden="true"></span></button>'
+      : "";
     return '<div class="page-head-sticky" id="pageHead">' +
-      '<div class="back-bar"><a class="back-link" id="backToBrief" href="' + esc(briefHref(dateStr)) + '">&larr; Back to brief</a></div>' +
+      '<div class="back-bar">' + back + menuBtn + "</div>" +
       '<header class="svc-page-head"><h1>' + esc(title) + "</h1><p>" + esc(fd.weekday + ", " + fd.date) + "</p></header></div>";
+  }
+
+  function servicesScroller() { return document.getElementById("svcScroller"); }
+
+  function toolbarFor(container) {
+    if (!container) return null;
+    var id = container.getAttribute("data-storage-key");
+    if (id) {
+      var bars = document.querySelectorAll(".checkable-header");
+      for (var i = 0; i < bars.length; i++) if (bars[i].getAttribute("data-for") === id) return bars[i];
+    }
+    return container.querySelector(".checkable-header");
+  }
+
+  // Center a line in the text pane. The window itself does not scroll.
+  function scrollInPane(el) {
+    var sc = servicesScroller();
+    if (!sc || !el) {
+      if (el) el.scrollIntoView({ block: "center" });
+      return;
+    }
+    var er = el.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+    sc.scrollTop += er.top - sr.top - (sr.height - er.height) / 2;
+  }
+
+  function showActiveToolbar() {
+    var panel = document.querySelector(".svc-page .service-text-panel:not([hidden])");
+    var readings = panel && panel.getAttribute("data-view") === "readings";
+    var body = panel && panel.querySelector(".checkable-body");
+    var id = body ? body.getAttribute("data-storage-key") : null;
+    document.querySelectorAll(".svc-toolbars .checkable-header").forEach(function (h) {
+      h.hidden = !id || readings || h.getAttribute("data-for") !== id;
+    });
+  }
+
+  var SERVICE_MENU_KEY = "serviceMenuOpen";
+  function wireMenuToggle() {
+    var btn = document.getElementById("menuToggle");
+    var menu = document.getElementById("svcMenu");
+    if (!btn || !menu) return;
+    function setOpen(on) {
+      menu.classList.toggle("is-collapsed", !on);
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      btn.classList.toggle("is-collapsed", !on);
+      try { localStorage.setItem(SERVICE_MENU_KEY, on ? "1" : "0"); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(SERVICE_MENU_KEY); } catch (e) {}
+    setOpen(saved !== "0");
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
+  // Header and menu stay put. Only #svcScroller moves, so collapsing the
+  // menu does not change the text's scroll offset.
+  function layoutServicesShell() {
+    var appEl = document.getElementById("app");
+    appEl.classList.add("svc-shell");
+    var menu = document.createElement("div");
+    menu.id = "svcMenu";
+    menu.className = "svc-menu";
+    var hint = appEl.querySelector(".notes-hint");
+    var sw = appEl.querySelector(".svc-page .text-switch");
+    var prompt = appEl.querySelector(".text-switch-prompt");
+    var foot = appEl.querySelector(".svc-page-foot");
+    if (hint) menu.appendChild(hint);
+    if (sw) menu.appendChild(sw);
+    if (prompt) menu.appendChild(prompt);
+    var bars = document.createElement("div");
+    bars.className = "svc-toolbars";
+    appEl.querySelectorAll(".checkable-header").forEach(function (h) { h.hidden = true; bars.appendChild(h); });
+    menu.appendChild(bars);
+    if (foot) menu.appendChild(foot);
+    var scroller = document.createElement("div");
+    scroller.id = "svcScroller";
+    scroller.className = "svc-scroller";
+    scroller.setAttribute("tabindex", "-1");
+    var head = document.getElementById("pageHead");
+    if (head && head.nextSibling) appEl.insertBefore(menu, head.nextSibling);
+    else appEl.appendChild(menu);
+    while (menu.nextSibling) scroller.appendChild(menu.nextSibling);
+    appEl.appendChild(scroller);
+    wireMenuToggle();
   }
   function pageHeadH() {
     var h = document.getElementById("pageHead");
@@ -1888,7 +1990,7 @@
     var lit = day.liturgical && day.liturgical.status === "ok" ? day.liturgical : null;
     var fd = friendlyDate(dateStr);
     document.title = "Service Texts – " + fd.weekday + ", " + fd.date;
-    var html = pageHead("Service Texts", fd, dateStr);
+    var html = pageHead("Service Texts", fd, dateStr, true);
     var body = lit ? renderServicesPageBody(lit, dateStr) : "";
     if (!body || !orderedServiceTexts(lit).length) {
       html += '<div class="banner">No service texts for this day.</div>';
@@ -1906,6 +2008,7 @@
       '<button type="button" class="sync-status" data-date="' + esc(dateStr) + '"></button></span>' +
       '<button type="button" class="notes-doxy">Send to Doxy &#8599;</button></div>';
     app.innerHTML = html;
+    layoutServicesShell();
     measurePageHead();
     currentDate = dateStr;
     wireTextChoosers();
