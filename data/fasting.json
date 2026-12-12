@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-11T21:56:44.077184-06:00",
+ "generated_at": "2026-12-12T03:26:30.553255-06:00",
  "years": {
   "2026": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2026%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-11T21:56:44.077184-06:00"
+   "fetched_at": "2026-12-12T03:26:30.553255-06:00"
   },
   "2027": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2027%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-11T21:56:44.077184-06:00"
+   "fetched_at": "2026-12-12T03:26:30.553255-06:00"
   }
  },
  "levels": {
@@ -490,7 +490,7 @@
   },
   "2026-06-11": {
    "level": "fish",
-   "source": "antiochian_daily"
+   "source": "antiochian_pdf"
   },
   "2026-06-12": {
    "level": "strict",
