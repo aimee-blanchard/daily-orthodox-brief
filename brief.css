@@ -860,6 +860,7 @@
     max-width: 640px; margin: 0 auto;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     overflow: hidden; box-sizing: border-box;
+    background-color: var(--bg); background-image: none;
   }
   body[data-page="services"] .page-head-sticky,
   body[data-page="catechism"] .page-head-sticky {
@@ -873,11 +874,11 @@
     gap: 0.5rem; margin: 0 0 0.3rem;
   }
   .menu-toggle {
-    appearance: none; flex: 0 0 auto;
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
     display: inline-flex; align-items: center; gap: 0.3rem;
     min-height: 2.15rem; padding: 0.3rem 0.75rem;
     border: 1px solid var(--rule); border-radius: 999px;
-    background: var(--card-bg); color: var(--accent);
+    background-color: var(--card-bg); background-image: none; color: var(--accent);
     font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
     cursor: pointer; touch-action: manipulation;
   }
@@ -886,7 +887,8 @@
   .menu-toggle.is-collapsed .menu-chevron::before { content: "\25BE"; }
   .svc-menu {
     flex: 0 0 auto; overflow: visible;
-    background: var(--bg); border-bottom: 1px solid var(--rule);
+    background-color: var(--bg); background-image: none;
+    border-bottom: 1px solid var(--rule);
   }
   .svc-menu.is-collapsed { display: none; }
   body[data-page="services"] .notes-hint,
@@ -946,7 +948,8 @@
   .back-bar { margin: 0 0 0.9rem; }
   .back-link {
     display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent); text-decoration: none; font-size: 0.95rem;
-    padding: 0.45rem 0.85rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--card-bg);
+    padding: 0.45rem 0.85rem; border: 1px solid var(--rule); border-radius: 999px;
+    background-color: var(--card-bg); background-image: none; -webkit-appearance: none;
   }
   .back-link:active { background: var(--rule); }
   .svc-page-head h1 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin: 0; }
@@ -958,7 +961,8 @@
     position: sticky; top: 0; z-index: 15;
     margin: -1.75rem -1.25rem 0.9rem;
     padding: max(0.75rem, env(safe-area-inset-top)) 1.25rem 0.6rem;
-    background: var(--bg); border-bottom: 1px solid var(--rule);
+    background-color: var(--bg); background-image: none;
+    border-bottom: 1px solid var(--rule);
   }
   .page-head-sticky .back-bar { margin: 0 0 0.5rem; }
   .page-head-sticky .svc-page-head { margin: 0; }
