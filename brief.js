@@ -314,14 +314,20 @@
 
   function renderTextChooser(groupId, items) {
     if (!items || !items.length) return "";
-    // A row of chips (scrolls sideways if it doesn't fit), pinned at the top of
-    // the section's scroll box so she can switch texts from anywhere in one.
-    var chips = items
+    // A dropdown, styled like the catechism lesson picker. The closed label is
+    // the same evening framing the chips used ("Great Vespers, Saturday
+    // evening, for Sunday…"). The list opens in the page so it can be used
+    // from the menu.
+    var options = items
       .map(function (it, i) {
-        return '<button type="button" class="text-chip" role="tab" aria-selected="false" data-group="' + esc(groupId) +
-          '" data-index="' + i + '" data-label="' + esc(it.label) + '">' + esc(it.displayLabel || it.label) + "</button>";
+        var display = it.displayLabel || it.label;
+        return '<li role="presentation"><button type="button" class="text-select-option" role="option" aria-selected="false" data-group="' + esc(groupId) +
+          '" data-index="' + i + '" data-label="' + esc(it.label) + '" data-display="' + esc(display) + '">' +
+          esc(display) + "</button></li>";
       })
       .join("");
+    var first = items[0];
+    var firstDisplay = first.displayLabel || first.label;
     var panels = items
       .map(function (it, i) {
         var body = it.html
@@ -337,12 +343,14 @@
       })
       .join("");
     return (
-      '<div class="text-switch" data-group="' + esc(groupId) + '"><div class="text-chips" role="tablist" aria-label="Choose a text">' + chips + "</div>" +
+      '<div class="text-switch" data-group="' + esc(groupId) + '">' +
+      '<div class="text-select-wrap"><button type="button" class="text-select" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose a text">' +
+      '<span class="text-select-label">' + esc(firstDisplay) + "</span></button>" +
+      '<ul class="text-select-list" role="listbox" aria-label="Choose a text" hidden>' + options + "</ul></div>" +
       '<div class="view-toggle" data-group="' + esc(groupId) + '" role="tablist" aria-label="Service or readings" hidden>' +
       '<button type="button" class="view-toggle-btn is-on" role="tab" data-view="service" aria-selected="true">Service</button>' +
       '<button type="button" class="view-toggle-btn" role="tab" data-view="readings" aria-selected="false">Readings</button>' +
       "</div></div>" +
-      '<p class="text-switch-prompt" data-group="' + esc(groupId) + '">Tap a text above to open it.</p>' +
       '<div class="service-text-scroll">' + panels + "</div>"
     );
   }
@@ -368,8 +376,9 @@
      Aimee's notes from attending Liturgy at her parish, applied to the Full
      Outline every day it appears. This never adds liturgical text: it only
      re-styles existing lines (title / instruction / reading), hides blocks
-     behind a toggle, repeats the choir response the book itself names after
-     each petition, and adds short "Our parish" rubrics in her words.
+     behind a toggle, and adds short "Our parish" rubrics in her words.
+     Choir responses are a separate render step (applyChoirResponses) so
+     Vespers, Litia, and Orthros get them too.
      Paragraph indexes are untouched, so saved progress and pinned notes
      still line up. */
   var GOSPEL_BOOK_RE = /^(st\.?\s*)?(matthew|mark|luke|john)\b/i;
@@ -380,6 +389,153 @@
   }
   function verseSig(s) { var m = /[0-9]+:[0-9]+/.exec(s || ""); return m ? m[0] : null; }
   function isFallbackPara(p) { return /^\(See the parish bulletin/i.test(p); }
+
+  function rowOf(pp, i) { return pp.rows[i] || (pp.rows[i] = { after: [] }); }
+
+  /* Choir responses and "(thrice)" / "(3)", drawn at render time so the
+     stored paragraphs and note anchors stay put. The Antiochian RTF says
+     'The choir responds "Lord, have mercy" (thrice) to …'; the Liturgy
+     outline says 'The choir responds Lord, have mercy to each petition.'
+     The instruction line is hidden and the response it names is shown
+     under each petition it covers. A trailing "(thrice)", "(twice)",
+     "(3)", or "(2)" on a spoken line is written out that many times.
+     Rubrics ("the choir sings it twice") and "thrice-holy" are left alone. */
+  var REPEAT_WORD = { thrice: 3, "3": 3, "3x": 3, "three times": 3, twice: 2, "2": 2, "2x": 2 };
+  function repeatCount(word) { return REPEAT_WORD[String(word || "").toLowerCase()] || 0; }
+  function choirLine(response) {
+    var t = String(response || "").replace(/^[“"'‘]+|[”"'’]+$/g, "").replace(/[.\s]+$/, "");
+    return "Choir: " + t + ".";
+  }
+  function parseChoirInstruction(p) {
+    var m = /^The choir responds\s+([\s\S]+)$/i.exec(String(p || "").trim());
+    if (!m) return null;
+    var rest = m[1].trim();
+    var response, times = 1, tail;
+    var quoted = /^[“"']([^”"']+)[”"']\s*(?:\(([^)]+)\))?\s+(to|for|in)\s+([\s\S]+)$/i.exec(rest);
+    if (quoted) {
+      response = quoted[1];
+      if (quoted[2]) times = repeatCount(quoted[2]) || 1;
+      tail = quoted[4];
+    } else {
+      var plain = /^([\s\S]+?)\s+(to|for|in)\s+([\s\S]+)$/i.exec(rest);
+      if (!plain) return null;
+      response = plain[1];
+      tail = plain[3];
+      var inlineCount = /\(([^)]+)\)\s*$/.exec(response);
+      if (inlineCount && repeatCount(inlineCount[1])) {
+        times = repeatCount(inlineCount[1]);
+        response = response.slice(0, inlineCount.index).trim();
+      }
+    }
+    tail = tail.replace(/[.\s]+$/, "").replace(/\s+until noted$/i, "").trim();
+    var scope = null, count = 0;
+    var first = /^the first\s+(\d+|one|two|three)\s+petitions?$/i.exec(tail);
+    if (/^each(?:\s+petition)?s?$/i.test(tail) || /^this litany$/i.test(tail)) scope = "each";
+    else if (/^each part of the phrase$/i.test(tail)) scope = "parts";
+    else if (first) {
+      scope = "first";
+      count = { one: 1, two: 2, three: 3 }[first[1].toLowerCase()] || parseInt(first[1], 10);
+    } else if (/^this and the (?:following|remaining)\s+petitions?$/i.test(tail)) scope = "this";
+    else return null;
+    response = response.replace(/^[“"'‘]+|[”"'’]+$/g, "").replace(/[.\s]+$/, "");
+    if (!response || !scope || (scope === "first" && !(count > 0))) return null;
+    return { response: response, times: times, scope: scope, count: count };
+  }
+  function choirStop(q, scope) {
+    if (!q) return true;
+    if (isHeadingLine(q) || /^The choir responds/i.test(q) || /^[·•]/.test(q)) return true;
+    if (SPEAKER_TAG_PATTERN.test(q)) return true;
+    if (scope === "parts" && q.length < 48 && !/[.;,!?]/.test(q) && q.split(/\s+/).length <= 4) return true;
+    return false;
+  }
+  function choirPreviousCounts(q, scope) {
+    if (!q || isHeadingLine(q) || /^The choir responds/i.test(q) || /^[·•]/.test(q)) return false;
+    if (/^(choir|reader|people|all)\s*:/i.test(q)) return false;
+    if (scope === "each") return /^(deacon|priest)\s*:/i.test(q);
+    return true;
+  }
+  function applyChoirResponses(paras, pp) {
+    paras.forEach(function (p, i) {
+      var parsed = parseChoirInstruction(p);
+      if (!parsed) return;
+      var lines = [];
+      var said = choirLine(parsed.response);
+      for (var t = 0; t < parsed.times; t++) lines.push(said);
+      rowOf(pp, i).mode = "instruction";
+      var taken = 0;
+      var prev = i - 1;
+      if (prev >= 0 && choirPreviousCounts(paras[prev], parsed.scope)) {
+        var prevRow = rowOf(pp, prev);
+        if (!prevRow.resps) { prevRow.resps = lines; taken++; }
+      }
+      var limit = parsed.scope === "first" ? Math.max(0, parsed.count - taken) : paras.length;
+      var n = 0;
+      for (var j = i + 1; j < paras.length && n < limit; j++) {
+        if (choirStop(paras[j], parsed.scope)) break;
+        if (j + 1 < paras.length && /^\s*choir\s*:/i.test(paras[j + 1])) break;
+        var jr = rowOf(pp, j);
+        if (!jr.resps) jr.resps = lines;
+        n++;
+      }
+    });
+  }
+  function applySpokenRepeats(paras, pp) {
+    paras.forEach(function (p, i) {
+      var existing = pp.rows[i];
+      if (existing && (existing.mode === "instruction" || existing.mode === "title")) return;
+      if (/^[·•]/.test(p) || isHeadingLine(p)) return;
+      var whole = /^([\s\S]*?)\s*\((thrice|twice|3|2|3x|2x|three times)\)\s*\.?$/i.exec(p);
+      if (whole && whole[1].trim()) {
+        var times = repeatCount(whole[2]);
+        if (!times) return;
+        var base = whole[1].replace(/\s+$/, "");
+        if (!/[.!?]$/.test(base)) base += ".";
+        var spoken = base.replace(/^(priest|deacon|reader|people|choir|all|bishop|subdeacon|metropolitan)\s*:\s*/i, "");
+        var row = rowOf(pp, i);
+        row.displayText = base;
+        var reps = [];
+        for (var t = 1; t < times; t++) reps.push(spoken);
+        if (reps.length) row.repeats = reps;
+        return;
+      }
+      if (/\bLord, have mercy\.?\s*\((?:thrice|3|3x)\)/i.test(p)) {
+        var shown = p.replace(/\bLord, have mercy\.?\s*\((?:thrice|3|3x)\)/gi, "Lord, have mercy. Lord, have mercy. Lord, have mercy.");
+        rowOf(pp, i).displayText = shown.replace(/\s{2,}/g, " ").replace(/\.\.+/g, ".");
+      }
+    });
+  }
+
+  /* Homily marker. Not part of the service text, and not given a paragraph
+     index, so notes, search, and scroll memory are unchanged. Divine Liturgy
+     and Presanctified only, and only after the post-gospel "Glory to thee,
+     O Lord, glory to thee" that the text itself prints before the Litany of
+     Fervent Supplication (or, where that litany isn't in the text, before
+     the homily sentence). */
+  function homilyService(label) {
+    if (!label || /variables/i.test(label)) return false;
+    return /divine liturgy|presanctified/i.test(label);
+  }
+  function homilyMarkerHtml() {
+    return '<aside class="homily-marker" role="note">' +
+      '<p class="homily-marker-title">Homily usually here.</p>' +
+      '<p class="homily-marker-sub">Before the Great Entrance.</p>' +
+      "</aside>";
+  }
+  function applyHomilyMarker(label, paras, pp) {
+    if (!homilyService(label)) return;
+    var start = -1;
+    for (var i = 0; i < paras.length; i++) {
+      if (isHeadingLine(paras[i]) && /\bgospel\b/i.test(paras[i]) && !/eothinon|orthros/i.test(paras[i])) start = i;
+    }
+    if (start < 0) return;
+    var glory = -1;
+    for (var j = start + 1; j < paras.length; j++) {
+      var q = paras[j];
+      if (/litany of fervent supplication/i.test(q) || /^prayer for the catechumens\b/i.test(q) || /the priest preaches the homily/i.test(q)) break;
+      if (/glory to thee,\s*o lord[.,]\s*glory to thee/i.test(q)) glory = j;
+    }
+    if (glory >= 0) rowOf(pp, glory).homily = true;
+  }
 
   function parishPractice(label, paras, lit) {
     var pp = { rows: {}, skips: [] };
@@ -435,24 +591,9 @@
       if (catEnd - 1 > cat) pp.skips.push({ start: cat + 1, end: catEnd - 1, label: "Skipped at our parish (done during the Great Entrance)" });
     }
 
-    // 8-9. "The choir responds X to each petition" is an instruction, not a
-    // line to check off; the response goes after each petition instead.
-    paras.forEach(function (p, i) {
-      var m = /^The choir responds (.+?) to (this and the following|each) petitions?(?: until noted)?\.?$/i.exec(p);
-      if (!m) return;
-      var resp = "Choir: " + m[1].replace(/[.\s]+$/, "") + ".";
-      row(i).mode = "instruction";
-      var prev = i - 1;
-      if (prev >= 0 && !isHeadingLine(paras[prev]) && (m[2].toLowerCase() !== "each" ? !SPEAKER_TAG_PATTERN.test(paras[prev]) : /^deacon\s*:/i.test(paras[prev]))) {
-        row(prev).resp = resp;
-      }
-      for (var j = i + 1; j < paras.length; j++) {
-        var q = paras[j];
-        if (isHeadingLine(q) || SPEAKER_TAG_PATTERN.test(q) || /^The choir responds/i.test(q)) break;
-        if (j + 1 < paras.length && /^choir\s*:/i.test(paras[j + 1])) break; // has its own response line
-        row(j).resp = resp;
-      }
-    });
+    // Choir responses for every service (Vespers, Litia, Orthros, the
+    // Liturgy outline, and the rest) are applied in applyChoirResponses.
+    // This outline pass only restyles the Liturgy; it does not invent text.
 
     // 10-14. Short parish rubrics.
     var bow = findPara(paras, "PRIEST: The grace of our Lord Jesus Christ and the love of God the Father");
@@ -524,31 +665,38 @@
     var apolySlot = apoly ? parishApolytikionSlot(serviceLabel, paragraphs) : -1;
     var preambleCount = countPreambleLines(paragraphs);
     var pp = parishPractice(serviceLabel, paragraphs, lit);
+    applyChoirResponses(paragraphs, pp);
+    applySpokenRepeats(paragraphs, pp);
+    applyHomilyMarker(serviceLabel, paragraphs, pp);
     function rowHtml(p, i) {
       var r = pp.rows[i] || { after: [] };
-      var after = r.after.map(parishRubricHtml).join("");
+      var shown = r.displayText || p;
+      var tail = (r.after || []).map(parishRubricHtml).join("") + (r.homily ? homilyMarkerHtml() : "");
+      var repeats = (r.resps || []).concat(r.repeats || []).map(function (t) {
+        return '<span class="choir-resp">' + esc(t) + "</span>";
+      }).join("");
       if (i < preambleCount) {
-        return '<div class="checkable-line meta-line" data-para="' + i + '"><span class="line-text">' + esc(p) + "</span></div>";
+        return '<div class="checkable-line meta-line" data-para="' + i + '"><span class="line-text">' + esc(shown) + "</span></div>" + repeats + tail;
       }
       if (r.mode === "title") {
-        return '<div class="checkable-line heading-line parish-title" data-para="' + i + '"><span class="line-main"><span class="line-text">' + esc(r.display) + '</span><span class="title-sub">' + esc(p) + "</span></span></div>" + after;
+        return '<div class="checkable-line heading-line parish-title" data-para="' + i + '"><span class="line-main"><span class="line-text">' + esc(r.display) + '</span><span class="title-sub">' + esc(p) + "</span></span></div>" + tail;
       }
       if (r.mode === "instruction") {
-        return '<div class="checkable-line rubric-line" data-para="' + i + '"><span class="line-text">' + esc(p) + "</span></div>" + after;
+        return '<div class="checkable-line rubric-line" data-para="' + i + '"><span class="line-text">' + esc(p) + "</span></div>" + tail;
       }
       if (r.mode === "reading-title") {
         return '<div class="checkable-line reading-title" data-para="' + i + '"><span class="line-main"><span class="reading-kicker">&#x1F4D6; ' + esc(r.kicker) + '</span><span class="line-text">' + esc(r.display) + "</span></span></div>" +
-          (r.fill ? '<div class="reading-fill"><p class="reading-fill-src">From today&rsquo;s readings</p><p>' + esc(r.fill) + "</p></div>" : "") + after;
+          (r.fill ? '<div class="reading-fill"><p class="reading-fill-src">From today&rsquo;s readings</p><p>' + esc(r.fill) + "</p></div>" : "") + tail;
       }
       if (isHeadingLine(p)) {
-        return '<div class="checkable-line heading-line" data-para="' + i + '"><span class="line-text">' + esc(p) + "</span></div>" + after;
+        return '<div class="checkable-line heading-line" data-para="' + i + '"><span class="line-text">' + esc(shown) + "</span></div>" + repeats + tail;
       }
-      var extra = (r.resp ? '<span class="choir-resp">' + esc(r.resp) + "</span>" : "") + (r.ref ? '<span class="line-ref">' + esc(r.ref) + "</span>" : "");
+      var extra = repeats + (r.ref ? '<span class="line-ref">' + esc(r.ref) + "</span>" : "");
       return (
         '<label class="checkable-line' + (r.mode === "reading" ? " reading-line" : "") + '" data-para="' + i + '">' +
         '<input type="checkbox" class="line-check" data-index="' + i + '">' +
-        (extra ? '<span class="line-main"><span class="line-text">' + esc(p) + "</span>" + extra + "</span>" : '<span class="line-text">' + esc(p) + "</span>") +
-        "</label>" + after
+        (extra ? '<span class="line-main"><span class="line-text">' + esc(shown) + "</span>" + extra + "</span>" : '<span class="line-text">' + esc(shown) + "</span>") +
+        "</label>" + tail
       );
     }
     var html = [];
@@ -616,7 +764,17 @@
       var full = list.splice(fi, 1)[0];
       list.splice(vi, 0, full);
     }
-    return list;
+    // Picker order: Orthros, then the Full Outline, then the Variables,
+    // then everything else in the order above (Vespers, Litia, rubrics…).
+    function pull(src, test) {
+      var picked = [], rest = [];
+      src.forEach(function (s) { (test(s.label || "") ? picked : rest).push(s); });
+      return { picked: picked, rest: rest };
+    }
+    var orth = pull(list, function (label) { return /orthros/i.test(label); });
+    var outline = pull(orth.rest, function (label) { return /full outline/i.test(label); });
+    var variables = pull(outline.rest, function (label) { return /divine liturgy variables/i.test(label); });
+    return orth.picked.concat(outline.picked, variables.picked, variables.rest);
   }
 
   /* On the brief, Service Texts is a bar that opens the Service Texts page
@@ -686,10 +844,18 @@
     var apoly = parishApolytikionFor(lit, dateStr);
     var items = texts.map(function (s) {
       var displayLabel = serviceDisplayLabel(s.label, dateStr);
-      if (!s.text) return { label: s.label, displayLabel: displayLabel, pdf_url: s.pdf_url };
       var storageKey = "serviceProgress:" + dateStr + ":" + s.label;
-      var html = renderCheckableBody(s.text, storageKey, s.label, lit, apoly);
       var serviceReadings = appointedReadings(lit, s.label);
+      var bodyText = s.text;
+      var pdfLink = "";
+      if (!bodyText) {
+        bodyText = "This text isn\u2019t available inline.";
+        if (s.pdf_url) {
+          bodyText += " Open the PDF for the full text.";
+          pdfLink = '<p class="text-pdf-link"><a href="' + esc(s.pdf_url) + '" target="_blank" rel="noopener">Open PDF \u2192</a></p>';
+        }
+      }
+      var html = renderCheckableBody(bodyText, storageKey, s.label, lit, apoly) + pdfLink;
       if (serviceReadings.length) {
         html = '<div class="svc-view svc-view-service">' + html + "</div>" + readingsViewHtml(serviceReadings);
       }
@@ -926,39 +1092,49 @@
           if (PAGE === "services") TextScroll.restore();
         });
       }
-      sw.addEventListener("click", function (e) {
-        var chip = e.target.closest(".text-chip");
-        if (!chip) return;
-        var idx = chip.getAttribute("data-index");
+      var selectBtn = sw.querySelector(".text-select");
+      var selectList = sw.querySelector(".text-select-list");
+      function setListOpen(on) {
+        if (selectList) selectList.hidden = !on;
+        if (selectBtn) selectBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        measure();
+      }
+      function showText(idx) {
+        var opt = sw.querySelector('.text-select-option[data-index="' + idx + '"]');
+        if (!opt) return;
         if (PAGE === "services") TextScroll.save(true);
-        sw.querySelectorAll(".text-chip").forEach(function (c) {
-          var on = c === chip;
-          c.classList.toggle("active", on);
-          c.setAttribute("aria-selected", on ? "true" : "false");
+        var label = sw.querySelector(".text-select-label");
+        if (label) label.textContent = opt.getAttribute("data-display") || opt.textContent;
+        sw.querySelectorAll(".text-select-option").forEach(function (c) {
+          c.setAttribute("aria-selected", c === opt ? "true" : "false");
         });
         document.querySelectorAll('.service-text-panel[data-group="' + group + '"]').forEach(function (p) {
-          p.hidden = p.getAttribute("data-index") !== idx;
+          p.hidden = p.getAttribute("data-index") !== String(idx);
         });
-        var prompt = document.querySelector('.text-switch-prompt[data-group="' + group + '"]');
-        if (prompt) prompt.hidden = true;
-        if (PAGE === "services") {
-          var strip = chip.closest(".text-chips");
-          if (strip) {
-            var cr = chip.getBoundingClientRect(), sr = strip.getBoundingClientRect();
-            // A label longer than the row stays left-aligned so the name is visible.
-            if (cr.width > sr.width) strip.scrollLeft += cr.left - sr.left - 4;
-            else if (cr.left < sr.left) strip.scrollLeft -= sr.left - cr.left + 8;
-            else if (cr.right > sr.right) strip.scrollLeft += cr.right - sr.right + 8;
-          }
-        } else chip.scrollIntoView({ block: "nearest", inline: "nearest" });
-        // Start the newly chosen text at its top (Resume jumps to her place).
-        var scroller = sw.closest(".cs-body");
         var panel = document.querySelector('.service-text-panel[data-group="' + group + '"][data-index="' + idx + '"]');
         applyServiceView(panel, "service");
+        var scroller = sw.closest(".cs-body");
         if (scroller && panel) scroller.scrollTop = Math.max(0, panel.offsetTop - scroller.offsetTop - sw.offsetHeight);
-        measure();
-        // services.html: pick up this text where she left it (top if never opened).
-        if (PAGE === "services") TextScroll.restore();
+        setListOpen(false);
+        if (PAGE === "services") {
+          try { localStorage.setItem("serviceTextChoice:" + currentDate, opt.getAttribute("data-label") || ""); } catch (e) {}
+          TextScroll.restore();
+        }
+      }
+      sw.showText = showText;
+      if (selectBtn) selectBtn.addEventListener("click", function () {
+        setListOpen(selectList && selectList.hidden);
+      });
+      sw.addEventListener("click", function (e) {
+        var opt = e.target.closest(".text-select-option");
+        if (!opt || opt.getAttribute("data-group") !== group) return;
+        showText(opt.getAttribute("data-index"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!sw.contains(e.target)) setListOpen(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setListOpen(false);
       });
     });
   }
@@ -977,9 +1153,9 @@
     var restoring = 0, timer = null, userMoved = false, gen = 0;
     function activePanel() { return document.querySelector(".svc-page .service-text-panel:not([hidden])"); }
     function key(panel) {
-      var chip = document.querySelector('.text-chip[data-index="' + panel.getAttribute("data-index") + '"]');
-      if (!chip || !currentDate) return null;
-      var k = "serviceTextScroll:" + currentDate + ":" + chip.textContent;
+      var opt = document.querySelector('.text-select-option[data-group="' + panel.getAttribute("data-group") + '"][data-index="' + panel.getAttribute("data-index") + '"]');
+      if (!opt || !currentDate) return null;
+      var k = "serviceTextScroll:" + currentDate + ":" + (opt.getAttribute("data-display") || opt.textContent);
       if (panel.getAttribute("data-view") === "readings") k += ":readings";
       return k;
     }
@@ -1116,18 +1292,27 @@
       var input = bar.querySelector(".text-search-input");
       var clearBtn = bar.querySelector(".text-search-clear");
       var countEl = bar.querySelector(".text-search-count");
-      var lineEls = container.querySelectorAll(".line-text");
+      var lineEls = [];
+      container.querySelectorAll(".line-text, .title-sub").forEach(function (el) {
+        if (el.closest(".homily-marker") || el.closest(".choir-resp") || el.closest(".rubric-line")) return;
+        lineEls.push(el);
+      });
+      container.querySelectorAll(".reading-fill p:not(.reading-fill-src)").forEach(function (el) { lineEls.push(el); });
       var matches = [];
       var currentIndex = -1;
 
+      function matchRow(el) {
+        return (el && el.closest && (el.closest(".checkable-line") || el.closest(".reading-fill") || el.closest(".reading-block"))) || el;
+      }
       function goToMatch(i) {
         if (!matches.length) return;
         currentIndex = ((i % matches.length) + matches.length) % matches.length;
-        matches.forEach(function (el) { el.parentElement.classList.remove("search-current"); });
+        matches.forEach(function (el) { var row = matchRow(el); if (row) row.classList.remove("search-current"); });
         var target = matches[currentIndex];
-        ensureSectionOpen(target);
-        target.parentElement.classList.add("search-current");
-        scrollInPane(target.parentElement || target);
+        var row = matchRow(target);
+        ensureSectionOpen(row || target);
+        if (row) row.classList.add("search-current");
+        scrollInPane(row || target);
         countEl.textContent = (currentIndex + 1) + " of " + matches.length;
       }
 
@@ -1137,7 +1322,8 @@
         matches = [];
         currentIndex = -1;
         lineEls.forEach(function (el) {
-          el.parentElement.classList.remove("search-current");
+          var row = matchRow(el);
+          if (row) row.classList.remove("search-current");
           var text = el.textContent;
           if (!query) {
             el.textContent = text;
@@ -1735,6 +1921,7 @@
 
     return { changed: changed, flush: flush, renderStatus: renderStatus, open: openSheet, enabled: enabled, _state: state };
   })();
+  window.BriefSync = { renderStatus: function () { DoxySync.renderStatus(); } };
 
   /* Prayers Aimee asked to keep on the brief. The first four are the
      Great Vespers text (service notes, 12 Dec 2026); "Choir:" is a speaker
@@ -2016,12 +2203,33 @@
   }
   window.addEventListener("resize", measurePageHead);
 
+  function layoutCatechismShell() {
+    var appEl = document.getElementById("app");
+    appEl.classList.add("svc-shell");
+    document.body.classList.add("text-shell");
+    var menu = document.createElement("div");
+    menu.id = "svcMenu";
+    menu.className = "svc-menu";
+    var scroller = document.createElement("div");
+    scroller.id = "svcScroller";
+    scroller.className = "svc-scroller";
+    scroller.setAttribute("tabindex", "-1");
+    var slot = document.getElementById("catechismSlot");
+    var head = document.getElementById("pageHead");
+    if (head && head.nextSibling) appEl.insertBefore(menu, head.nextSibling);
+    else appEl.appendChild(menu);
+    appEl.appendChild(scroller);
+    if (slot) scroller.appendChild(slot);
+    wireMenuToggle();
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }
+
   function renderSectionPage(page, dateStr, day) {
     var lit = day.liturgical && day.liturgical.status === "ok" ? day.liturgical : null;
     renderDate = dateStr;
     var fd = friendlyDate(dateStr);
     document.title = PAGE_TITLES[page] + " \u2013 " + fd.weekday + ", " + fd.date;
-    var html = pageHead(PAGE_TITLES[page], fd, dateStr);
+    var html = pageHead(PAGE_TITLES[page], fd, dateStr, page === "catechism");
     var body = "";
     if (page === "saints") body = lit ? renderSaintsSection(lit) + renderStoriesSection(lit) : "";
     else if (page === "parish") body = renderParishSection(day);
@@ -2029,6 +2237,7 @@
     else if (page === "catechism") body = '<div id="catechismSlot"></div>';
     html += body || '<div class="banner">Nothing for this day.</div>';
     app.innerHTML = html;
+    if (page === "catechism") layoutCatechismShell();
     measurePageHead();
     currentDate = dateStr;
     if (page === "catechism" && window.Catechism) {
@@ -2063,6 +2272,7 @@
       '<button type="button" class="sync-status" data-date="' + esc(dateStr) + '"></button></span>' +
       '<button type="button" class="notes-doxy">Send to Doxy &#8599;</button></div>';
     app.innerHTML = html;
+    document.body.classList.add("text-shell");
     layoutServicesShell();
     measurePageHead();
     currentDate = dateStr;
@@ -2072,21 +2282,19 @@
     wireJumpButtons();
     wireAnchoredNotes(dateStr);
     DoxySync.renderStatus();
-    // Open the text she last had open for this day, else the first with text.
+    // Open the text she last had open for this day. After 3pm Central, if she
+    // hasn't chosen one, open Vespers. Otherwise the first text with words.
     var choiceKey = "serviceTextChoice:" + dateStr;
-    var chips = [].slice.call(document.querySelectorAll(".text-chip"));
+    var options = [].slice.call(document.querySelectorAll(".text-select-option"));
     var saved = localStorage.getItem(choiceKey);
-    var pick = chips.filter(function (c) { return (c.getAttribute("data-label") || c.textContent) === saved; })[0];
+    var pick = options.filter(function (c) { return c.getAttribute("data-label") === saved; })[0];
     if (!pick && chicagoHour() >= 15) {
-      pick = chips.filter(function (c) { return /vespers/i.test(c.getAttribute("data-label") || ""); })[0];
+      pick = options.filter(function (c) { return /vespers/i.test(c.getAttribute("data-label") || ""); })[0];
     }
-    if (!pick) pick = chips.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || chips[0];
-    document.addEventListener("click", function (e) {
-      var c = e.target.closest && e.target.closest(".text-chip");
-      if (c) localStorage.setItem(choiceKey, c.getAttribute("data-label") || c.textContent);
-    });
+    if (!pick) pick = options.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || options[0];
     TextScroll.wire();
-    if (pick) pick.click(); // restores that text's saved spot (top if new)
+    var sw = document.querySelector('.text-switch[data-group="service"]');
+    if (pick && sw && sw.showText) sw.showText(pick.getAttribute("data-index"));
   }
 
   function goTo(dateStr) {
