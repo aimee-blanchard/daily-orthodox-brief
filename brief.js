@@ -1736,11 +1736,12 @@
     return { changed: changed, flush: flush, renderStatus: renderStatus, open: openSheet, enabled: enabled, _state: state };
   })();
 
-  /* Prayers Aimee asked to keep on the brief (service notes, 12 Dec 2026,
-     Great Vespers). Wording is that service text, the same every day.
-     "Choir:" is a speaker label in the book, not part of the prayer, so it
-     is left off. "O Gladstone night" in the note is Gladsome Light; the
-     book does not begin that hymn with "O". */
+  /* Prayers Aimee asked to keep on the brief. The first four are the
+     Great Vespers text (service notes, 12 Dec 2026); "Choir:" is a speaker
+     label, not part of the prayer. "O Gladstone night" is Gladsome Light;
+     the book does not begin that hymn with "O". The fifth is the priest's
+     prayer at the reception of catechumens, from her baptism service book
+     (pages 146–147); "Priest:" is left off the same way. */
   var MEMORIZE = [
     {
       name: "Gladsome Light",
@@ -1758,19 +1759,32 @@
       name: "More Honorable than the Cherubim",
       text: "More honorable than the cherubim and more glorious beyond compare than the Seraphim, thou who without corruption didst bear God the Word and art truly Theotokos: we magnify thee.",
     },
+    {
+      name: "Prayer at the Reception of Catechumens",
+      source: "From the Prayers at the Reception of Catechumens",
+      text: "In thy Name, O Lord God of truth, and in the Name of thine Only-begotten Son, and of thy Holy Spirit, I lay my hand upon thy servant, N., who hath been found worthy to flee unto thy Holy Name, and to take refuge under the shelter of thy wings. Remove far from him his former delusion and fill him with the faith, hope and love which are in thee; that he may know that thou art the only true God with thine Only-begotten Son, our Lord Jesus Christ, and thy Holy Spirit. Enable him to walk in all thy commandments, and to fulfill those things which are well pleasing unto thee; for if a man do those things, he shall find life in them. Inscribe him in thy Book of Life, and unite him to the flock of thine inheritance. And may thy Holy Name be glorified in him, together with that of thy beloved Son, our Lord Jesus Christ, and of thy life-giving Spirit. Let thine eyes ever regard him with mercy, and let thine ears attend unto the voice of his supplication. Make him to rejoice in the works of his hands, and in all his generation; that he may render praise unto thee, may sing worship and glorify thy great and exalted Name always, all the days of his life. For all the Powers of Heaven sing praises unto thee, and thine is the Glory; of the Father, and of the Son, and of the Holy Spirit: now and ever, and unto ages of ages.",
+    },
   ];
 
   function renderMemorizeCard() {
     var pieces = MEMORIZE.map(function (item) {
+      var src = item.source ? '<p class="memorize-src">' + esc(item.source) + "</p>" : "";
       return (
-        '<div class="memorize-piece"><h3>' + esc(item.name) + "</h3>" +
-        '<p class="memorize-text">' + esc(item.text) + "</p></div>"
+        '<details class="memorize-piece">' +
+        "<summary>" +
+        '<span class="memorize-row">' +
+        '<span class="memorize-name">' + esc(item.name) + "</span>" +
+        '<span class="memorize-chevron" aria-hidden="true"></span>' +
+        "</span></summary>" +
+        src +
+        '<p class="memorize-text">' + esc(item.text) + "</p>" +
+        "</details>"
       );
     }).join("");
     return (
       '<section class="card memorize" aria-labelledby="memorize-title">' +
       '<h2 id="memorize-title">Things to memorize</h2>' +
-      '<p class="memorize-note">From the Vespers service text. The same words each day.</p>' +
+      '<p class="memorize-note">The same words each day.</p>' +
       pieces + "</section>"
     );
   }
