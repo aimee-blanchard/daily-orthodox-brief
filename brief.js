@@ -314,14 +314,20 @@
 
   function renderTextChooser(groupId, items) {
     if (!items || !items.length) return "";
-    // A row of chips (scrolls sideways if it doesn't fit), pinned at the top of
-    // the section's scroll box so she can switch texts from anywhere in one.
-    var chips = items
+    // A dropdown, styled like the catechism lesson picker. The closed label is
+    // the same evening framing the chips used ("Great Vespers, Saturday
+    // evening, for Sunday…"). The list opens in the page so it can be used
+    // from the menu.
+    var options = items
       .map(function (it, i) {
-        return '<button type="button" class="text-chip" role="tab" aria-selected="false" data-group="' + esc(groupId) +
-          '" data-index="' + i + '" data-label="' + esc(it.label) + '">' + esc(it.displayLabel || it.label) + "</button>";
+        var display = it.displayLabel || it.label;
+        return '<li role="presentation"><button type="button" class="text-select-option" role="option" aria-selected="false" data-group="' + esc(groupId) +
+          '" data-index="' + i + '" data-label="' + esc(it.label) + '" data-display="' + esc(display) + '">' +
+          esc(display) + "</button></li>";
       })
       .join("");
+    var first = items[0];
+    var firstDisplay = first.displayLabel || first.label;
     var panels = items
       .map(function (it, i) {
         var body = it.html
@@ -337,12 +343,14 @@
       })
       .join("");
     return (
-      '<div class="text-switch" data-group="' + esc(groupId) + '"><div class="text-chips" role="tablist" aria-label="Choose a text">' + chips + "</div>" +
+      '<div class="text-switch" data-group="' + esc(groupId) + '">' +
+      '<div class="text-select-wrap"><button type="button" class="text-select" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose a text">' +
+      '<span class="text-select-label">' + esc(firstDisplay) + "</span></button>" +
+      '<ul class="text-select-list" role="listbox" aria-label="Choose a text" hidden>' + options + "</ul></div>" +
       '<div class="view-toggle" data-group="' + esc(groupId) + '" role="tablist" aria-label="Service or readings" hidden>' +
       '<button type="button" class="view-toggle-btn is-on" role="tab" data-view="service" aria-selected="true">Service</button>' +
       '<button type="button" class="view-toggle-btn" role="tab" data-view="readings" aria-selected="false">Readings</button>' +
       "</div></div>" +
-      '<p class="text-switch-prompt" data-group="' + esc(groupId) + '">Tap a text above to open it.</p>' +
       '<div class="service-text-scroll">' + panels + "</div>"
     );
   }
@@ -510,7 +518,7 @@
   function homilyMarkerHtml() {
     return '<aside class="homily-marker" role="note">' +
       '<p class="homily-marker-title">Homily usually here.</p>' +
-      '<p class="homily-marker-sub">Some parishes give the homily at the end, before the dismissal.</p>' +
+      '<p class="homily-marker-sub">Before the Great Entrance.</p>' +
       "</aside>";
   }
   function applyHomilyMarker(label, paras, pp) {
@@ -756,7 +764,17 @@
       var full = list.splice(fi, 1)[0];
       list.splice(vi, 0, full);
     }
-    return list;
+    // Picker order: Orthros, then the Full Outline, then the Variables,
+    // then everything else in the order above (Vespers, Litia, rubrics…).
+    function pull(src, test) {
+      var picked = [], rest = [];
+      src.forEach(function (s) { (test(s.label || "") ? picked : rest).push(s); });
+      return { picked: picked, rest: rest };
+    }
+    var orth = pull(list, function (label) { return /orthros/i.test(label); });
+    var outline = pull(orth.rest, function (label) { return /full outline/i.test(label); });
+    var variables = pull(outline.rest, function (label) { return /divine liturgy variables/i.test(label); });
+    return orth.picked.concat(outline.picked, variables.picked, variables.rest);
   }
 
   /* On the brief, Service Texts is a bar that opens the Service Texts page
@@ -1074,39 +1092,49 @@
           if (PAGE === "services") TextScroll.restore();
         });
       }
-      sw.addEventListener("click", function (e) {
-        var chip = e.target.closest(".text-chip");
-        if (!chip) return;
-        var idx = chip.getAttribute("data-index");
+      var selectBtn = sw.querySelector(".text-select");
+      var selectList = sw.querySelector(".text-select-list");
+      function setListOpen(on) {
+        if (selectList) selectList.hidden = !on;
+        if (selectBtn) selectBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        measure();
+      }
+      function showText(idx) {
+        var opt = sw.querySelector('.text-select-option[data-index="' + idx + '"]');
+        if (!opt) return;
         if (PAGE === "services") TextScroll.save(true);
-        sw.querySelectorAll(".text-chip").forEach(function (c) {
-          var on = c === chip;
-          c.classList.toggle("active", on);
-          c.setAttribute("aria-selected", on ? "true" : "false");
+        var label = sw.querySelector(".text-select-label");
+        if (label) label.textContent = opt.getAttribute("data-display") || opt.textContent;
+        sw.querySelectorAll(".text-select-option").forEach(function (c) {
+          c.setAttribute("aria-selected", c === opt ? "true" : "false");
         });
         document.querySelectorAll('.service-text-panel[data-group="' + group + '"]').forEach(function (p) {
-          p.hidden = p.getAttribute("data-index") !== idx;
+          p.hidden = p.getAttribute("data-index") !== String(idx);
         });
-        var prompt = document.querySelector('.text-switch-prompt[data-group="' + group + '"]');
-        if (prompt) prompt.hidden = true;
-        if (PAGE === "services") {
-          var strip = chip.closest(".text-chips");
-          if (strip) {
-            var cr = chip.getBoundingClientRect(), sr = strip.getBoundingClientRect();
-            // A label longer than the row stays left-aligned so the name is visible.
-            if (cr.width > sr.width) strip.scrollLeft += cr.left - sr.left - 4;
-            else if (cr.left < sr.left) strip.scrollLeft -= sr.left - cr.left + 8;
-            else if (cr.right > sr.right) strip.scrollLeft += cr.right - sr.right + 8;
-          }
-        } else chip.scrollIntoView({ block: "nearest", inline: "nearest" });
-        // Start the newly chosen text at its top (Resume jumps to her place).
-        var scroller = sw.closest(".cs-body");
         var panel = document.querySelector('.service-text-panel[data-group="' + group + '"][data-index="' + idx + '"]');
         applyServiceView(panel, "service");
+        var scroller = sw.closest(".cs-body");
         if (scroller && panel) scroller.scrollTop = Math.max(0, panel.offsetTop - scroller.offsetTop - sw.offsetHeight);
-        measure();
-        // services.html: pick up this text where she left it (top if never opened).
-        if (PAGE === "services") TextScroll.restore();
+        setListOpen(false);
+        if (PAGE === "services") {
+          try { localStorage.setItem("serviceTextChoice:" + currentDate, opt.getAttribute("data-label") || ""); } catch (e) {}
+          TextScroll.restore();
+        }
+      }
+      sw.showText = showText;
+      if (selectBtn) selectBtn.addEventListener("click", function () {
+        setListOpen(selectList && selectList.hidden);
+      });
+      sw.addEventListener("click", function (e) {
+        var opt = e.target.closest(".text-select-option");
+        if (!opt || opt.getAttribute("data-group") !== group) return;
+        showText(opt.getAttribute("data-index"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!sw.contains(e.target)) setListOpen(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setListOpen(false);
       });
     });
   }
@@ -1125,9 +1153,9 @@
     var restoring = 0, timer = null, userMoved = false, gen = 0;
     function activePanel() { return document.querySelector(".svc-page .service-text-panel:not([hidden])"); }
     function key(panel) {
-      var chip = document.querySelector('.text-chip[data-group="' + panel.getAttribute("data-group") + '"][data-index="' + panel.getAttribute("data-index") + '"]');
-      if (!chip || !currentDate) return null;
-      var k = "serviceTextScroll:" + currentDate + ":" + chip.textContent;
+      var opt = document.querySelector('.text-select-option[data-group="' + panel.getAttribute("data-group") + '"][data-index="' + panel.getAttribute("data-index") + '"]');
+      if (!opt || !currentDate) return null;
+      var k = "serviceTextScroll:" + currentDate + ":" + (opt.getAttribute("data-display") || opt.textContent);
       if (panel.getAttribute("data-view") === "readings") k += ":readings";
       return k;
     }
@@ -2254,21 +2282,19 @@
     wireJumpButtons();
     wireAnchoredNotes(dateStr);
     DoxySync.renderStatus();
-    // Open the text she last had open for this day, else the first with text.
+    // Open the text she last had open for this day. After 3pm Central, if she
+    // hasn't chosen one, open Vespers. Otherwise the first text with words.
     var choiceKey = "serviceTextChoice:" + dateStr;
-    var chips = [].slice.call(document.querySelectorAll(".text-chip"));
+    var options = [].slice.call(document.querySelectorAll(".text-select-option"));
     var saved = localStorage.getItem(choiceKey);
-    var pick = chips.filter(function (c) { return (c.getAttribute("data-label") || c.textContent) === saved; })[0];
+    var pick = options.filter(function (c) { return c.getAttribute("data-label") === saved; })[0];
     if (!pick && chicagoHour() >= 15) {
-      pick = chips.filter(function (c) { return /vespers/i.test(c.getAttribute("data-label") || ""); })[0];
+      pick = options.filter(function (c) { return /vespers/i.test(c.getAttribute("data-label") || ""); })[0];
     }
-    if (!pick) pick = chips.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || chips[0];
-    document.addEventListener("click", function (e) {
-      var c = e.target.closest && e.target.closest(".text-chip");
-      if (c) localStorage.setItem(choiceKey, c.getAttribute("data-label") || c.textContent);
-    });
+    if (!pick) pick = options.filter(function (c) { return document.querySelector('.service-text-panel[data-index="' + c.getAttribute("data-index") + '"] .checkable-body'); })[0] || options[0];
     TextScroll.wire();
-    if (pick) pick.click(); // restores that text's saved spot (top if new)
+    var sw = document.querySelector('.text-switch[data-group="service"]');
+    if (pick && sw && sw.showText) sw.showText(pick.getAttribute("data-index"));
   }
 
   function goTo(dateStr) {

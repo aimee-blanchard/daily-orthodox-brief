@@ -179,7 +179,11 @@
 
     function inner() { return slot.querySelector(".cat-inner"); }
     function section() { return slot.querySelector('.cs[data-cs="catechism"]'); }
-    function controls() { return document.querySelector(".cat-controls"); }
+    function controls() {
+      // The new controls are still inside the lesson card when they are wired.
+      // The previous set may still be sitting in the menu until it is moved.
+      return slot.querySelector(".cat-controls") || document.querySelector(".cat-controls");
+    }
 
     /* Reading place for this lesson. `pinned` is where she was when she
        opened it; Resume returns there. Live scrolling is saved for the next
@@ -289,7 +293,6 @@
       var hint = state.suggestion && state.suggestion.suggested && state.suggestion.after
         ? '<p class="cat-suggest">Suggested: the lesson after Lesson ' + esc(state.suggestion.after) + " from your last class. Change it if class covers something else.</p>"
         : "";
-      var searchPh = state.view === "lesson" ? "Search this lesson\u2026" : "Search these notes\u2026";
       var menu =
         '<div class="cat-controls">' +
         '<p class="notes-hint">Tip: press and hold any paragraph (or tap \u201c\uFF0B Note\u201d) to add a note there. Notes stay on this device.</p>' +
@@ -306,13 +309,15 @@
         '<button type="button" class="jump-to-progress cat-resume" aria-label="Jump back to where you left off">&#8617; Resume</button>' +
         '<button type="button" class="add-note-btn cat-add-note" aria-label="Add a note at the top visible paragraph">&#xFF0B; Note</button>' +
         "</div>" +
-        '<div class="text-search-bar">' +
-        '<input type="text" class="text-search-input cat-search" placeholder="' + esc(searchPh) + '" autocomplete="off" autocapitalize="off">' +
-        '<button type="button" class="text-search-clear" aria-label="Clear search" hidden>&times;</button>' +
-        '<span class="text-search-count"></span>' +
-        '<button type="button" class="text-search-nav" data-dir="-1" aria-label="Previous match">&uarr;</button>' +
-        '<button type="button" class="text-search-nav" data-dir="1" aria-label="Next match">&darr;</button>' +
-        "</div>" +
+        (state.view === "lesson"
+          ? '<div class="text-search-bar">' +
+            '<input type="text" class="text-search-input cat-search" placeholder="Search this lesson\u2026" autocomplete="off" autocapitalize="off">' +
+            '<button type="button" class="text-search-clear" aria-label="Clear search" hidden>&times;</button>' +
+            '<span class="text-search-count"></span>' +
+            '<button type="button" class="text-search-nav" data-dir="-1" aria-label="Previous match">&uarr;</button>' +
+            '<button type="button" class="text-search-nav" data-dir="1" aria-label="Next match">&darr;</button>' +
+            "</div>"
+          : "") +
         '<div class="anchored-summary cat-notes-bar"></div>' +
         '<button type="button" class="sync-status" data-date="' + esc(dateStr) + '"></button>' +
         '<button type="button" class="cat-doxy" data-lesson="' + esc(lesson.id) + '">Send to Doxy &#8599;</button>' +
