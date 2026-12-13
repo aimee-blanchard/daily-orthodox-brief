@@ -820,26 +820,31 @@
   /* Service Texts page: the window does not scroll. The header and menu are
      fixed; only the text pane moves, with its own scrollbar. 100dvh tracks
      the iOS toolbar; safe-area padding stays inside that height. */
-  html:has(body[data-page="services"]) {
+  html:has(body[data-page="services"]),
+  html:has(body[data-page="catechism"]) {
     height: 100%; overflow: hidden; overscroll-behavior: none;
   }
-  body[data-page="services"] {
+  body[data-page="services"],
+  body[data-page="catechism"] {
     height: 100%; overflow: hidden; overscroll-behavior: none;
     padding: 0; min-height: 0;
   }
-  body[data-page="services"] main#app {
+  body[data-page="services"] main#app,
+  body[data-page="catechism"] main#app {
     display: flex; flex-direction: column;
     height: 100vh; height: 100dvh;
     max-width: 640px; margin: 0 auto;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     overflow: hidden; box-sizing: border-box;
   }
-  body[data-page="services"] .page-head-sticky {
+  body[data-page="services"] .page-head-sticky,
+  body[data-page="catechism"] .page-head-sticky {
     position: static; flex: 0 0 auto;
     margin: 0; z-index: 15;
     padding: 0.45rem 0.9rem 0.35rem;
   }
-  body[data-page="services"] .back-bar {
+  body[data-page="services"] .back-bar,
+  body[data-page="catechism"] .back-bar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 0.5rem; margin: 0 0 0.3rem;
   }
@@ -860,7 +865,8 @@
     background: var(--bg); border-bottom: 1px solid var(--rule);
   }
   .svc-menu.is-collapsed { display: none; }
-  body[data-page="services"] .notes-hint { margin: 0.35rem 0.9rem 0.2rem; }
+  body[data-page="services"] .notes-hint,
+  body[data-page="catechism"] .svc-menu .notes-hint { margin: 0.35rem 0.9rem 0.2rem; }
   body[data-page="services"] .svc-page .text-switch,
   body[data-page="services"] .text-switch {
     position: static; top: auto; margin: 0;
@@ -883,9 +889,35 @@
   .svc-scroller::-webkit-scrollbar { width: 8px; }
   .svc-scroller::-webkit-scrollbar-track { background: transparent; }
   .svc-scroller::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 8px; }
-  body[data-page="services"] .svc-scroller section.card.svc-page {
+  body[data-page="services"] .svc-scroller section.card.svc-page,
+  body[data-page="catechism"] .svc-scroller section.card.cs {
     margin: 0; padding: 0.15rem 0 1rem; border: none; border-radius: 0;
     box-shadow: none; background: transparent;
+  }
+  body[data-page="catechism"] .svc-menu .cat-controls { padding: 0.15rem 0.9rem 0.65rem; }
+  body[data-page="catechism"] .svc-menu .cat-sticky {
+    position: static; background: transparent; border-bottom: none; box-shadow: none; padding: 0.15rem 0;
+  }
+  body[data-page="catechism"] .svc-menu .cat-doxy { width: 100%; margin-top: 0.45rem; min-height: 44px; }
+  body[data-page="catechism"] .svc-menu .sync-status { margin-top: 0.35rem; }
+  body[data-page="catechism"] .svc-menu .cat-notes-bar { margin: 0.35rem 0 0; }
+  .text-pdf-link { margin: 0.8rem 0 0; }
+  .homily-marker {
+    margin: 0.85rem 0 1rem; padding: 0.7rem 0.85rem;
+    border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+    background: rgba(217, 154, 108, 0.1);
+  }
+  .homily-marker-title {
+    margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
+    font-size: 1.05rem; color: var(--accent);
+  }
+  .homily-marker-sub {
+    margin: 0.28rem 0 0; font-family: var(--serif); font-style: italic;
+    font-size: 0.9rem; line-height: 1.4; color: var(--ink-faint);
+  }
+  .reading-fill.search-current, .cat-para.search-current { outline: 2px solid var(--accent); border-radius: 8px; }
+  .cat-text mark, .cat-note mark {
+    background: var(--accent); color: var(--bg); border-radius: 3px; padding: 0 1px;
   }
   .back-bar { margin: 0 0 0.9rem; }
   .back-link {

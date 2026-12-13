@@ -179,6 +179,82 @@
 
     function inner() { return slot.querySelector(".cat-inner"); }
     function section() { return slot.querySelector('.cs[data-cs="catechism"]'); }
+    function controls() { return document.querySelector(".cat-controls"); }
+
+    /* Reading place for this lesson. `pinned` is where she was when she
+       opened it; Resume returns there. Live scrolling is saved for the next
+       visit and does not move the pin. Paragraph indexes are the lesson
+       block indexes, same as the notes already stored in catechismNotes. */
+    var pinned = null, scrollTimer = null, jumping = 0;
+    function scrollKey() {
+      return "catechismScroll:" + dateStr + ":" + (state.view === "notes" ? "notes" : (state.lesson || "01"));
+    }
+    function scrollerEl() { return document.getElementById("svcScroller"); }
+    function readSpot() {
+      try { return JSON.parse(localStorage.getItem(scrollKey()) || "null"); } catch (e) { return null; }
+    }
+    function writeSpot(rec) {
+      try { localStorage.setItem(scrollKey(), JSON.stringify(rec)); } catch (e) {}
+    }
+    function captureSpot() {
+      var sc = scrollerEl();
+      if (!sc || sc.scrollTop < 2) return { top: true };
+      var top = sc.getBoundingClientRect().top;
+      var nodes = slot.querySelectorAll(state.view === "notes" ? ".cat-note-item" : ".cat-para");
+      var rec = { y: Math.round(sc.scrollTop) };
+      for (var i = 0; i < nodes.length; i++) {
+        var box = nodes[i].getBoundingClientRect();
+        if (box.height && box.bottom > top + 1) {
+          if (nodes[i].getAttribute("data-para") != null) rec.para = +nodes[i].getAttribute("data-para");
+          else rec.item = i;
+          rec.off = Math.round(box.top - top);
+          break;
+        }
+      }
+      return rec;
+    }
+    function applySpot(rec) {
+      var sc = scrollerEl();
+      if (!sc) return;
+      if (!rec || rec.top) { sc.scrollTop = 0; return; }
+      var el = null;
+      if (rec.para != null) el = slot.querySelector('.cat-para[data-para="' + rec.para + '"]');
+      else if (rec.item != null) el = slot.querySelectorAll(".cat-note-item")[rec.item];
+      if (el && el.getBoundingClientRect().height) {
+        sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - (rec.off || 0);
+      } else if (rec.y != null) sc.scrollTop = rec.y;
+    }
+    function saveLive() { if (!jumping) writeSpot(captureSpot()); }
+    function restoreSpot() {
+      var rec = readSpot();
+      pinned = rec;
+      jumping++;
+      applySpot(rec);
+      setTimeout(function () { jumping = Math.max(0, jumping - 1); }, 450);
+    }
+    function flashRow(row) {
+      if (!row) return;
+      row.classList.add("search-current");
+      setTimeout(function () { row.classList.remove("search-current"); }, 1500);
+    }
+    var scOnce = scrollerEl();
+    if (scOnce && !scOnce.getAttribute("data-cat-scroll")) {
+      scOnce.setAttribute("data-cat-scroll", "1");
+      scOnce.addEventListener("scroll", function () {
+        if (jumping) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(saveLive, 250);
+      }, { passive: true });
+      window.addEventListener("pagehide", function () { saveLive(); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) saveLive(); });
+    }
+    function parkControls() {
+      var menu = document.getElementById("svcMenu");
+      var box = slot.querySelector(".cat-controls");
+      if (!menu || !box) return;
+      menu.querySelectorAll(".cat-controls").forEach(function (n) { n.remove(); });
+      menu.appendChild(box);
+    }
 
     function notesView() {
       var all = loadNotes();
@@ -213,28 +289,52 @@
       var hint = state.suggestion && state.suggestion.suggested && state.suggestion.after
         ? '<p class="cat-suggest">Suggested: the lesson after Lesson ' + esc(state.suggestion.after) + " from your last class. Change it if class covers something else.</p>"
         : "";
-      inner().innerHTML =
-        '<div class="cat-card">' +
+      var searchPh = state.view === "lesson" ? "Search this lesson\u2026" : "Search these notes\u2026";
+      var menu =
+        '<div class="cat-controls">' +
+        '<p class="notes-hint">Tip: press and hold any paragraph (or tap \u201c\uFF0B Note\u201d) to add a note there. Notes stay on this device.</p>' +
         '<p class="cat-sub">' + sub + "</p>" +
         '<div class="cat-tabs" role="tablist">' +
         '<button type="button" role="tab" class="cat-tab' + (state.view === "lesson" ? " active" : "") + '" data-view="lesson">Lesson</button>' +
         '<button type="button" role="tab" class="cat-tab' + (state.view === "notes" ? " active" : "") + '" data-view="notes">Notes from class' + (notesCount ? " (" + notesCount + ")" : "") + "</button>" +
         "</div>" +
         (state.view === "lesson"
-          ? '<div class="cat-body" data-lesson="' + esc(lesson.id) + '">' +
-            '<div class="cat-sticky"><label class="cat-select-wrap"><span class="sr-only">Lesson</span>' +
-            '<select class="cat-select" aria-label="Lesson">' + options + "</select></label>" +
-            '<button type="button" class="add-note-btn cat-add-note" aria-label="Add a note at the top visible paragraph">&#xFF0B; Note</button></div>' +
-            hint +
-            renderLessonBody(lesson) +
-            "</div>" +
-            '<p class="notes-hint">Tip: press and hold any paragraph (or tap &ldquo;&#xFF0B; Note&rdquo;) to add a note there. Notes stay on this device.</p>' +
-            '<div class="cat-lesson-actions"><span class="cat-lesson-count"></span>' +
-            '<button type="button" class="cat-doxy" data-lesson="' + esc(lesson.id) + '">Send to Doxy &#8599;</button></div>'
-          : '<div class="cat-notes-view">' + notesView() + "</div>") +
+          ? '<div class="cat-sticky"><label class="cat-select-wrap"><span class="sr-only">Lesson</span>' +
+            '<select class="cat-select" aria-label="Lesson">' + options + "</select></label></div>" + hint
+          : "") +
+        '<div class="header-actions">' +
+        '<button type="button" class="jump-to-progress cat-resume" aria-label="Jump back to where you left off">&#8617; Resume</button>' +
+        '<button type="button" class="add-note-btn cat-add-note" aria-label="Add a note at the top visible paragraph">&#xFF0B; Note</button>' +
+        "</div>" +
+        '<div class="text-search-bar">' +
+        '<input type="text" class="text-search-input cat-search" placeholder="' + esc(searchPh) + '" autocomplete="off" autocapitalize="off">' +
+        '<button type="button" class="text-search-clear" aria-label="Clear search" hidden>&times;</button>' +
+        '<span class="text-search-count"></span>' +
+        '<button type="button" class="text-search-nav" data-dir="-1" aria-label="Previous match">&uarr;</button>' +
+        '<button type="button" class="text-search-nav" data-dir="1" aria-label="Next match">&darr;</button>' +
+        "</div>" +
+        '<div class="anchored-summary cat-notes-bar"></div>' +
+        '<button type="button" class="sync-status" data-date="' + esc(dateStr) + '"></button>' +
+        '<button type="button" class="cat-doxy" data-lesson="' + esc(lesson.id) + '">Send to Doxy &#8599;</button>' +
         "</div>";
+      inner().innerHTML =
+        '<div class="cat-card">' + menu +
+        '<div class="cat-scroll-content">' +
+        (state.view === "lesson"
+          ? '<div class="cat-body" data-lesson="' + esc(lesson.id) + '">' + renderLessonBody(lesson) + "</div>"
+          : '<div class="cat-notes-view">' + notesView() + "</div>") +
+        "</div></div>";
       wireOpen();
+      parkControls();
       renderMarkers();
+      if (state.view === "notes") {
+        var notesBar = document.querySelector(".cat-notes-bar");
+        if (notesBar) notesBar.textContent = notesCount
+          ? "\u{1F4DD} " + notesCount + (notesCount === 1 ? " note" : " notes")
+          : "No class notes yet";
+      }
+      restoreSpot();
+      if (window.BriefSync) window.BriefSync.renderStatus();
     }
 
     function renderMarkers() {
@@ -264,10 +364,12 @@
         after.insertAdjacentElement("afterend", btn);
       });
       var mine = notes.filter(function (n) { return n.classDate === dateStr; }).length;
-      var count = slot.querySelector(".cat-lesson-count");
-      if (count) count.textContent = notes.length
-        ? "\u{1F4DD} " + notes.length + (notes.length === 1 ? " note" : " notes") + " on this lesson" + (mine && mine !== notes.length ? " (" + mine + " today)" : "")
-        : "";
+      var bar = document.querySelector(".cat-notes-bar");
+      if (bar && state.view === "lesson") {
+        bar.textContent = notes.length
+          ? "\u{1F4DD} " + notes.length + (notes.length === 1 ? " note" : " notes") + " on this lesson" + (mine && mine !== notes.length ? " (" + mine + " today)" : "")
+          : "No notes on this lesson yet";
+      }
     }
 
     function openSheet(o) {
@@ -322,26 +424,121 @@
     }
 
     function updateTabCount() {
-      var tab = slot.querySelector('.cat-tab[data-view="notes"]');
+      var tab = document.querySelector('.cat-tab[data-view="notes"]');
       var n = loadNotes().length;
       if (tab) tab.textContent = "Notes from class" + (n ? " (" + n + ")" : "");
     }
 
+    function wireCatSearch(ui) {
+      var input = ui.querySelector(".cat-search");
+      var clearBtn = ui.querySelector(".text-search-clear");
+      var countEl = ui.querySelector(".text-search-count");
+      if (!input || !clearBtn || !countEl) return;
+      var hits = [], current = -1;
+      function box() { return slot.querySelector(".cat-scroll-content") || slot; }
+      function clearMarks(node) {
+        node.querySelectorAll("mark").forEach(function (m) {
+          m.replaceWith(document.createTextNode(m.textContent));
+        });
+        node.normalize();
+      }
+      function run() {
+        var query = input.value.trim();
+        clearBtn.hidden = !input.value;
+        var root = box();
+        clearMarks(root);
+        slot.querySelectorAll(".search-current").forEach(function (el) { el.classList.remove("search-current"); });
+        hits = [];
+        current = -1;
+        if (query) {
+          var nodes = [];
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          var q = query.toLowerCase();
+          nodes.forEach(function (node) {
+            var text = node.nodeValue || "";
+            var idx = text.toLowerCase().indexOf(q);
+            if (idx < 0 || !node.parentNode) return;
+            var mark = document.createElement("mark");
+            mark.textContent = text.slice(idx, idx + query.length);
+            var after = node.splitText(idx);
+            after.nodeValue = after.nodeValue.slice(query.length);
+            after.parentNode.insertBefore(mark, after);
+            hits.push(mark);
+          });
+        }
+        if (!hits.length) { countEl.textContent = query ? "No matches" : ""; return; }
+        go(0);
+      }
+      function go(i) {
+        if (!hits.length) return;
+        current = ((i % hits.length) + hits.length) % hits.length;
+        slot.querySelectorAll(".search-current").forEach(function (el) { el.classList.remove("search-current"); });
+        var mark = hits[current];
+        if (!mark || !mark.isConnected) { run(); return; }
+        var row = mark.closest(".cat-para") || mark.closest(".cat-note-item") || mark;
+        row.classList.add("search-current");
+        jumping++;
+        var sc = scrollerEl();
+        if (sc) {
+          var er = row.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+          sc.scrollTop += er.top - sr.top - (sr.height - er.height) / 2;
+        }
+        setTimeout(function () { jumping = Math.max(0, jumping - 1); }, 450);
+        countEl.textContent = (current + 1) + " of " + hits.length;
+      }
+      input.addEventListener("input", run);
+      ["pointerdown", "mousedown"].forEach(function (evt) {
+        clearBtn.addEventListener(evt, function (e) { e.preventDefault(); });
+      });
+      clearBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var sc = scrollerEl();
+        var kept = sc ? sc.scrollTop : 0;
+        input.value = "";
+        run();
+        input.blur();
+        if (sc) sc.scrollTop = kept;
+      });
+      ui.querySelectorAll(".text-search-nav").forEach(function (btn) {
+        btn.addEventListener("click", function () { go(current + parseInt(btn.getAttribute("data-dir"), 10)); });
+      });
+    }
+
     function wireOpen() {
       var card = slot.querySelector(".cat-card");
-      card.querySelectorAll(".cat-tab").forEach(function (t) {
-        t.addEventListener("click", function () { state.view = t.getAttribute("data-view"); renderOpen(); });
+      var ui = controls() || card;
+      ui.querySelectorAll(".cat-tab").forEach(function (t) {
+        t.addEventListener("click", function () {
+          var next = t.getAttribute("data-view");
+          if (next === state.view) return;
+          saveLive();
+          state.view = next;
+          renderOpen();
+        });
       });
-      var sel = card.querySelector(".cat-select");
+      var sel = ui.querySelector(".cat-select");
       if (sel) sel.addEventListener("change", function () {
+        saveLive();
         state.lesson = sel.value;
         state.suggestion = null;
         rememberLesson(dateStr, sel.value);
         renderOpen();
-        var sec0 = section();
-        if (sec0.classList.contains("page-mode")) { var ph = document.getElementById("pageHead"); if (sec0.getBoundingClientRect().top < (ph ? ph.offsetHeight : 0)) sec0.scrollIntoView({ block: "start" }); }
-        else slot.querySelector(".cs-body").scrollTop = 0;
       });
+      var resume = ui.querySelector(".cat-resume");
+      if (resume) resume.addEventListener("click", function () {
+        if (state.view !== "lesson") {
+          saveLive();
+          state.view = "lesson";
+          renderOpen();
+        }
+        jumping++;
+        applySpot(pinned || { top: true });
+        var para = pinned && pinned.para;
+        flashRow(para != null ? slot.querySelector('.cat-para[data-para="' + para + '"]') : slot.querySelector(".cat-para"));
+        setTimeout(function () { jumping = Math.max(0, jumping - 1); }, 450);
+      });
+      wireCatSearch(ui);
       var rows = card.querySelector(".cat-rows");
       if (rows) {
         var timer = null, pressed = null, suppress = false, sx = 0, sy = 0;
@@ -377,11 +574,17 @@
           if (marker) { e.preventDefault(); openSheet({ id: marker.getAttribute("data-note-id") }); }
         }, true);
       }
-      var add = card.querySelector(".cat-add-note");
+      var add = ui.querySelector(".cat-add-note");
       if (add) add.addEventListener("click", function () {
-        var minTop = card.querySelector(".cat-sticky").getBoundingClientRect().bottom;
+        if (state.view !== "lesson") {
+          saveLive();
+          state.view = "lesson";
+          renderOpen();
+        }
+        var sc = scrollerEl();
+        var minTop = sc ? sc.getBoundingClientRect().top : 0;
         var target = null;
-        card.querySelectorAll(".cat-rows .cat-para").forEach(function (row) {
+        slot.querySelectorAll(".cat-rows .cat-para").forEach(function (row) {
           if (!target && row.getBoundingClientRect().bottom > minTop + 4) target = row;
         });
         if (target) openSheet({ para: +target.getAttribute("data-para") });
@@ -391,16 +594,21 @@
       });
       card.querySelectorAll(".cat-goto").forEach(function (b) {
         b.addEventListener("click", function () {
+          saveLive();
           state.lesson = b.getAttribute("data-lesson");
           state.suggestion = null;
           state.view = "lesson";
           renderOpen();
           var row = slot.querySelector('.cat-para[data-para="' + b.getAttribute("data-para") + '"]');
-          if (row) {
-            row.scrollIntoView({ block: "center" });
-            row.classList.add("cat-flash");
-            setTimeout(function () { row.classList.remove("cat-flash"); }, 1600);
+          if (!row) return;
+          jumping++;
+          var sc = scrollerEl();
+          if (sc) {
+            var er = row.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+            sc.scrollTop += er.top - sr.top - (sr.height - er.height) / 2;
           }
+          row.classList.add("cat-flash");
+          setTimeout(function () { row.classList.remove("cat-flash"); jumping = Math.max(0, jumping - 1); }, 1600);
         });
       });
       card.querySelectorAll(".cat-doxy").forEach(function (b) {
