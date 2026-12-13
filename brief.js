@@ -1736,6 +1736,45 @@
     return { changed: changed, flush: flush, renderStatus: renderStatus, open: openSheet, enabled: enabled, _state: state };
   })();
 
+  /* Prayers Aimee asked to keep on the brief (service notes, 12 Dec 2026,
+     Great Vespers). Wording is that service text, the same every day.
+     "Choir:" is a speaker label in the book, not part of the prayer, so it
+     is left off. "O Gladstone night" in the note is Gladsome Light; the
+     book does not begin that hymn with "O". */
+  var MEMORIZE = [
+    {
+      name: "Gladsome Light",
+      text: "Gladsome Light of the holy glory of the immortal, heavenly, holy and blessed Father: O Jesus Christ. In that we are come unto the setting of the sun and behold the light of evening, we hymn thee: Father, Son and Holy Spirit, God. For meet it is that at all times thou shouldest be magnified by voices holy, O Son of God who bestowest life; for which cause all the world doth glorify thee.",
+    },
+    {
+      name: "Song of Simeon",
+      text: "Lord, now lettest thou thy servant depart in peace, according to thy word. For mine eyes have seen thy salvation, which thou hast prepared before the face of all people, a light to lighten the Gentiles and the glory of thy people Israel.",
+    },
+    {
+      name: "Our Father",
+      text: "Our Father, who art in heaven, hallowed be thy Name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from the evil one.",
+    },
+    {
+      name: "More Honorable than the Cherubim",
+      text: "More honorable than the cherubim and more glorious beyond compare than the Seraphim, thou who without corruption didst bear God the Word and art truly Theotokos: we magnify thee.",
+    },
+  ];
+
+  function renderMemorizeCard() {
+    var pieces = MEMORIZE.map(function (item) {
+      return (
+        '<div class="memorize-piece"><h3>' + esc(item.name) + "</h3>" +
+        '<p class="memorize-text">' + esc(item.text) + "</p></div>"
+      );
+    }).join("");
+    return (
+      '<section class="card memorize" aria-labelledby="memorize-title">' +
+      '<h2 id="memorize-title">Things to memorize</h2>' +
+      '<p class="memorize-note">From the Vespers service text. The same words each day.</p>' +
+      pieces + "</section>"
+    );
+  }
+
   function render(dateStr, day) {
     var lit = day.liturgical && day.liturgical.status === "ok" ? day.liturgical : null;
     renderDate = dateStr;
@@ -1756,6 +1795,7 @@
     html += '<div id="catechismSlot"></div>';
     html += renderParishSection(day);
     html += renderReadingSection(lit);
+    html += renderMemorizeCard();
     html += renderFooter();
 
     if (!lit) {
@@ -1765,6 +1805,7 @@
         '<div class="banner">Couldn&rsquo;t reach the liturgical calendar for this day.</div>' +
         '<div id="catechismSlot"></div>' +
         renderParishSection(day) +
+        renderMemorizeCard() +
         renderFooter();
     }
 

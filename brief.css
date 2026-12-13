@@ -173,6 +173,34 @@
     margin: 0;
   }
 
+  /* "Things to memorize": four fixed Vespers prayers, same every day.
+     Reading type, like the day's readings, so they can be learned on a phone. */
+  .memorize-note {
+    margin: -0.15rem 0 0.15rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--ink-faint);
+  }
+  .memorize-piece {
+    margin-top: 0.95rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  .memorize-piece h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .memorize-text {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
   .great-feast-badge {
     margin: 0 0 0.5rem;
     font-size: 0.78rem;
