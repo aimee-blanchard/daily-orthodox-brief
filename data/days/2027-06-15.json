@@ -1,0 +1,53 @@
+{
+  "date": "2027-06-15",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "7Th Tuesday After Pascha"
+    ],
+    "saints": [
+      "Amos the Prophet",
+      "Our Righteous Father Hieronymus",
+      "Augustine the Blessed",
+      "Bishop of Hippo",
+      "Jerome the Righteous",
+      "Achikos",
+      "Stephanas",
+      "& Fortuanatos the Apostles",
+      "Father Among the Saints Jonas",
+      "Metropolitan of Kiev",
+      "Lazar of Serbia"
+    ],
+    "summary_title": "Amos the Prophet, Our Righteous Father Hieronymus, Augustine the Blessed, Bishop of Hippo, Jerome the Righteous, Achikos, Stephanas, & Fortuanatos the Apostles, Father Among the Saints Jonas, Metropolitan of Kiev, Lazar of Serbia",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "Acts of the Apostles 21:26-32",
+        "text": "IN THOSE DAYS, Paul took the men, and the next day he purified himself with them and went into the temple, to give notice when the days of purification would be fulfilled and the offering presented for every one of them. When the seven days were almost completed, the Jews from Asia, who had seen him in the temple, stirred up all the crowd, and laid hands on him, crying out, \"Men of Israel, help! This is the man who is teaching men everywhere against the people and the law and this place; moreover he also brought Greeks into the temple, and he has defiled this holy place.\" For they had previously seen Trophimos the Ephesian with him in the city, and they supposed that Paul had brought him into the temple. Then all the city was aroused, and the people ran together; they seized Paul and dragged him out of the temple, and at once the gates were shut. And as they were trying to kill him, word came to the tribune of the cohort that all Jerusalem was in confusion. He at once took soldiers and centurions, and ran down to them; and when they saw the tribune and the soldiers, they stopped beating Paul."
+      },
+      {
+        "display": "John 16:2-13",
+        "text": "The Lord said to his disciples, \"The hour is coming when whoever kills you will think he is offering service to God. And they will do this because they have not known the Father, nor me. But I have said these things to you, that when their hour comes you may remember that I told you of them. I did not say these things to you from the beginning, because I was with you. But now I am going to him who sent me; yet none of you asks me, 'Where are you going?' But because I have said these things to you, sorrow has filled your hearts. Nevertheless I tell you the truth: it is to your advantage that I go away, for if I do not go away, the Counselor will not come to you; but if I go, I will send him to you. And when he comes, he will convince the world concerning sin and righteousness and judgment: concerning sin, because they do not believe in me; concerning righteousness, because I go to the Father, and you will see me no more; concerning judgment, because the ruler of this world is judged. I have yet many things to say to you, but you cannot bear them now. When the Spirit of truth comes, he will guide you into all the truth."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [
+      {
+        "commemoration": "Augustine the Blessed, Bishop of Hippo",
+        "title": "St. Augustine of Hippo",
+        "url": "https://www.newadvent.org/cathen/02084a.htm",
+        "excerpt": "(See also WORKS OF SAINT AUGUSTINE and TEACHING OF SAINT AUGUSTINE.) The great St. Augustine's life is unfolded to us in documents of unrivaled richness, and of no great character of ancient times have we information comparable to that contained in the \"Confessions\", which relate the touching story of his soul, the \"Retractations,\" which give the history of his mind, and the \"Life of Augustine,\" written by his\u2026",
+        "more": "(See also WORKS OF SAINT AUGUSTINE and TEACHING OF SAINT AUGUSTINE.)\n\nThe great St. Augustine's life is unfolded to us in documents of unrivaled richness, and of no great character of ancient times have we information comparable to that contained in the \"Confessions\", which relate the touching story of his soul, the \"Retractations,\" which give the history of his mind, and the \"Life of Augustine,\" written by his friend Possidius, telling of the saint's apostolate.\n\nWe will confine ourselves to sketching the three periods of this great life: (1) the young wanderer's gradual return to the Faith; (2) the doctrinal development of the Christian philosopher to the time of his episcopate; and (3) the full development of his activities upon the Episcopal throne of Hippo.\n\nAugustine was born at Tagaste on 13 November, 354. Tagaste, now Souk-Ahras, about 60 miles from Bona (ancient Hippo-Regius), was at that time a small free city of proconsular Numidia which had recently been converted from Donatism. Although eminently respectable, his family was not rich, and his father, Patricius, one of the curiales of the city, was still a pagan. However, the admirable virtues that made Monica the ideal of Christian mothers at length brought her husband the grace of baptism and of a holy death, about the year 371.\n\nAugustine received a Christian education. His mother had him signed with the cross and enrolled among the catechumens. Once, when very ill, he asked for baptism, but, all danger being soon passed, he deferred receiving the sacrament, thus yielding to a deplorable custom of the times. His association with \"men of prayer\" left three great ideas deeply engraven upon his soul: a Divine Providence, the future life with terrible sanctions, and, above all, Christ the Saviour. \"From my tenderest infancy, I had in a manner sucked with my mother's milk that name of my Saviour, Thy Son; I kept it in the recesses of my heart; and all that presented itself to me without that Divine Name, though it might be elegant, well written, and even replete with truth, did not altogether carry me away\" (Confessions I.4).\n\nBut a great intellectual and moral crisis stifled for a time all these Christian sentiments. The heart was the first point of attack. Patricius, proud of his son's success in the schools of Tagaste and Madaura determined to send him to Carthage to prepare for a forensic career. But, unfortunately, it required several months to collect the necessary means, and Augustine had to spend his sixteenth year at Tagaste in an idleness which was fatal to his virtue; he gave himself up to pleasure with all the vehemence of an ardent nature. At first he prayed, but without the sincere desire of being heard, and when he reached Carthage, towards the end of the year 370, every circumstance tended to draw him from his true course: the many seductions of the great city that was still half pagan, the licentiousness of other students, the theatres, the intoxication of his literary success, and a proud desire always to be first, even in evil."
+      }
+    ],
+    "newadvent_version": 3
+  },
+  "events": []
+}
