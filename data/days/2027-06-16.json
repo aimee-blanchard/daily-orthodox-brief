@@ -1,0 +1,52 @@
+{
+  "date": "2027-06-16",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "7Th Wednesday After Pascha"
+    ],
+    "saints": [
+      "Tychon the Wonderworker",
+      "40 Martyrs of Rome",
+      "Mark the Just of Apollonia"
+    ],
+    "summary_title": "Tychon the Wonderworker, 40 Martyrs of Rome, Mark the Just of Apollonia",
+    "stories": [],
+    "fasting": {
+      "description": "Abstain From Meat, Fish, Dairy, Eggs",
+      "abstentions": [
+        "meat",
+        "fish",
+        "dairy",
+        "eggs"
+      ]
+    },
+    "readings": [
+      {
+        "display": "Acts of the Apostles 23:1-11",
+        "text": "IN THOSE DAYS, Paul, looking intently at the council, said, \"Brethren, I have lived before God in all good conscience up to this day.\" And the high priest Ananias commanded those who stood by him to strike him on the mouth. Then Paul said to him, \"God shall strike you, you whitewashed wall! Are you sitting to judge me according to the law, and yet contrary to the law you order me to be struck?\" Those who stood by said, \"Would you revile God's high priest?\" And Paul said, \"I did not know, brethren, that he was the high priest; for it is written, 'You shall not speak evil of a ruler of your people.' \" But when Paul perceived that one part were Sadducees and the other Pharisees, he cried out in the council, \"Brethren, I am a Pharisee, a son of Pharisees; with respect to the hope and the resurrection of the dead I am on trial.\" And when he had said this, a dissension arose between the Pharisees and the Sadducees; and the assembly was divided. For the Sadducees say that there is no resurrection, nor angel, nor spirit; but the Pharisees acknowledge them all. Then a great clamor arose; and some of the scribes of the Pharisees' party stood up and contended, \"We find nothing wrong in this man. What if a spirit or an angel spoke to him?\" And when the dissension became violent, the tribune, afraid that Paul would be torn in pieces by them, commanded the soldiers to go down and take him by force from among them and bring him into the barracks. The following night the Lord stood by him and said, \"Take courage, for as you have testified about me at Jerusalem, so you must bear witness also at Rome.\""
+      },
+      {
+        "display": "John 16:15-23",
+        "text": "The Lord said to his disciples, \"All that the Father has is mine; therefore I said that he will take what is mine and declare it to you. A little while, and you will see me no more; again a little while, and you will see me.\" Some of his disciples said to one another, \"What is this that he says to us, 'A little while, and you will not see me, and again a little while, and you will see me'; and, 'because I go to the Father'? \" They said, \"What does he mean by 'a little while'? We do not know what he means.\" Jesus knew that they wanted to ask him; so he said to them, \"Is this what you are asking yourselves, what I meant by saying, 'A little while, and you will not see me, and again a little while, and you will see me'? Truly, truly, I say to you, you will weep and lament, but the world will rejoice; you will be sorrowful, but your sorrow will turn into joy. When a woman is in travail she has sorrow, because her hour has come; but when she is delivered of the child, she no longer remembers the anguish, for joy that a human being is born into the world. So you have sorrow now, but I will see you again and your hearts will rejoice, and no one will take your joy from you. In that day, you will ask nothing of me. Truly, truly, I say to you, if you ask anything of the Father, he will give it to you in my name."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": {
+      "name": "Pascha",
+      "is_pascha": true
+    },
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": [
+    {
+      "title": "Teen SOYO Meeting",
+      "start": "2027-06-16 19:00:00",
+      "end": "2027-06-16 20:30:00",
+      "url": "https://www.constantinehelen.com/event/teen-soyo-meeting/2027-06-16/"
+    }
+  ]
+}
