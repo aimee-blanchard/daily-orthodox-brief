@@ -51,5 +51,12 @@
     ],
     "newadvent_version": 3
   },
-  "events": []
+  "events": [
+    {
+      "title": "AA Meeting",
+      "start": "2027-05-24 08:00:00",
+      "end": "2027-05-24 17:00:00",
+      "url": "https://www.constantinehelen.com/event/aa-meeting/2027-05-24/"
+    }
+  ]
 }

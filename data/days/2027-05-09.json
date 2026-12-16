@@ -54,5 +54,18 @@
     "newadvent": [],
     "newadvent_version": 3
   },
-  "events": []
+  "events": [
+    {
+      "title": "Matins (Orthros)",
+      "start": "2027-05-09 09:00:00",
+      "end": "2027-05-09 10:00:00",
+      "url": "https://www.constantinehelen.com/event/matins-orthros/2027-05-09/"
+    },
+    {
+      "title": "Divine Liturgy",
+      "start": "2027-05-09 10:00:00",
+      "end": "2027-05-09 11:30:00",
+      "url": "https://www.constantinehelen.com/event/divine-liturgy/2027-05-09/"
+    }
+  ]
 }
