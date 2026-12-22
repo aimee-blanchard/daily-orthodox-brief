@@ -1,0 +1,56 @@
+{
+  "date": "2027-06-23",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "1St Wednesday After Pentecost"
+    ],
+    "saints": [
+      "1St Wednesday After Pentecost",
+      "Agrippina the Martyr of Rome",
+      "Holy Martyrs Aristocleus the Priest",
+      "Demetrius the Deacon and Athanasius the Reader",
+      "The Holy New Bishop Martyrs Gerasimus of Crete",
+      "Neophytos of Knossos",
+      "Joachim of Cherronisos",
+      "Hierotheos of Lampi",
+      "Zachariah of Sitia",
+      "Joachim of Petra",
+      "Gerasimos of Rethymno",
+      "Kallinikos of Kydonia",
+      "Melchizedek of Kissamos",
+      "Kallinikos of Diopolos",
+      "And Those Martyred with Them (1821-1822)",
+      "Mark",
+      "Bishop of Ephesus",
+      "Etheldreda the Queen"
+    ],
+    "summary_title": "1St Wednesday After Pentecost, Agrippina the Martyr of Rome, Holy Martyrs Aristocleus the Priest, Demetrius the Deacon and Athanasius the Reader, The Holy New Bishop Martyrs Gerasimus of Crete, Neophytos of Knossos, Joachim of Cherronisos, Hierotheos of Lampi, Zachariah of Sitia, Joachim of Petra, Gerasimos of Rethymno, Kallinikos of Kydonia, Melchizedek of Kissamos, Kallinikos of Diopolos, And Those Martyred with Them (1821-1822), Mark, Bishop of Ephesus, Etheldreda the Queen",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "St. Paul's Letter to the Romans 1:18-27",
+        "text": "Brethren, the wrath of God is revealed from heaven against all ungodliness and wickedness of men who by their wickedness suppress the truth. For what can be known about God is plain to them, because God has shown it to them. Ever since the creation of the world his invisible nature, namely, his eternal power and deity, has been clearly perceived in the things that have been made. So they are without excuse; for although they knew God they did not honor him as God or give thanks to him, but they became futile in their thinking and their senseless minds were darkened. Claiming to be wise, they became fools, and exchanged the glory of the immortal God for images resembling mortal man or birds or animals or reptiles. Therefore God gave them up in the lusts of their hearts to impurity, to the dishonoring of their bodies among themselves, because they exchanged the truth about God for a lie and worshiped and served the creature rather than the Creator, who is blessed for ever! Amen. For this reason God gave them up to dishonorable passions. Their women exchanged natural relations for unnatural, and the men likewise gave up natural relations with women and were consumed with passion for one another, men committing shameless acts with men and receiving in their own persons the due penalty for their error."
+      },
+      {
+        "display": "Matthew 5:20-26",
+        "text": "The Lord said to his disciples, \"Unless your righteousness exceeds that of the scribes and Pharisees, you will never enter the kingdom of heaven. You have heard that it was said to the men of old, 'You shall not kill; and whoever kills shall be liable to judgment.' But I say to you that every one who is angry with his brother without cause shall be liable to judgment; whoever insults his brother shall be liable to the council, and whoever says, 'You fool!' shall be liable to the hell of fire. So if you are offering your gift at the altar, and there remember that your brother has something against you, leave your gift there before the altar and go; first be reconciled to your brother, and then come and offer your gift. Make friends quickly with your accuser, while you are going with him to court, lest your accuser hand you over to the judge, and the judge to the guard, and you be put in prison; truly, I say to you, you will never get out till you have paid the last penny.\""
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": null,
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": [
+    {
+      "title": "Teen SOYO Meeting",
+      "start": "2027-06-23 19:00:00",
+      "end": "2027-06-23 20:30:00",
+      "url": "https://www.constantinehelen.com/event/teen-soyo-meeting/2027-06-23/"
+    }
+  ]
+}
