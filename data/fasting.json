@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-31T12:23:31.217752-06:00",
+ "generated_at": "2027-01-01T06:32:13.855465-06:00",
  "years": {
-  "2026": {
-   "source": "antiochian_pdf",
-   "provisional": false,
-   "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2026%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-31T12:23:31.217752-06:00"
-  },
   "2027": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2027%20Fasting%20Calendar.pdf",
-   "fetched_at": "2026-12-31T12:23:31.217752-06:00"
+   "fetched_at": "2027-01-01T06:32:13.855465-06:00"
+  },
+  "2028": {
+   "source": "orthocal",
+   "provisional": true,
+   "url": "https://orthocal.info/api/greek/gregorian/",
+   "fetched_at": "2027-01-01T06:32:13.855465-06:00"
   }
  },
  "levels": {
@@ -66,72 +66,6 @@
   }
  },
  "seasons": [
-  {
-   "kind": "fast_free",
-   "name": "Fast-free: Nativity to Theophany",
-   "start": "2026-01-01",
-   "end": "2026-01-04"
-  },
-  {
-   "kind": "fast_free",
-   "name": "Fast-free week after the Publican & Pharisee",
-   "start": "2026-02-02",
-   "end": "2026-02-08"
-  },
-  {
-   "kind": "season",
-   "name": "Cheesefare Week",
-   "start": "2026-02-16",
-   "end": "2026-02-22"
-  },
-  {
-   "kind": "season",
-   "name": "Great Lent",
-   "start": "2026-02-23",
-   "end": "2026-04-05"
-  },
-  {
-   "kind": "season",
-   "name": "Holy Week",
-   "start": "2026-04-06",
-   "end": "2026-04-11"
-  },
-  {
-   "kind": "fast_free",
-   "name": "Fast-free: Bright Week",
-   "start": "2026-04-12",
-   "end": "2026-04-18"
-  },
-  {
-   "kind": "fast_free",
-   "name": "Fast-free: Week after Pentecost",
-   "start": "2026-05-31",
-   "end": "2026-06-06"
-  },
-  {
-   "kind": "season",
-   "name": "Apostles' Fast",
-   "start": "2026-06-08",
-   "end": "2026-06-28"
-  },
-  {
-   "kind": "season",
-   "name": "Dormition Fast",
-   "start": "2026-08-01",
-   "end": "2026-08-14"
-  },
-  {
-   "kind": "season",
-   "name": "Nativity Fast",
-   "start": "2026-11-15",
-   "end": "2026-12-24"
-  },
-  {
-   "kind": "fast_free",
-   "name": "Fast-free: Nativity to Theophany",
-   "start": "2026-12-25",
-   "end": "2026-12-31"
-  },
   {
    "kind": "fast_free",
    "name": "Fast-free: Nativity to Theophany",
@@ -197,737 +131,75 @@
    "name": "Fast-free: Nativity to Theophany",
    "start": "2027-12-25",
    "end": "2027-12-31"
+  },
+  {
+   "kind": "fast_free",
+   "name": "Fast-free: Nativity to Theophany",
+   "start": "2028-01-01",
+   "end": "2028-01-04"
+  },
+  {
+   "kind": "fast_free",
+   "name": "Fast-free week after the Publican & Pharisee",
+   "start": "2028-02-07",
+   "end": "2028-02-13"
+  },
+  {
+   "kind": "season",
+   "name": "Cheesefare Week",
+   "start": "2028-02-21",
+   "end": "2028-02-27"
+  },
+  {
+   "kind": "season",
+   "name": "Great Lent",
+   "start": "2028-02-28",
+   "end": "2028-04-09"
+  },
+  {
+   "kind": "season",
+   "name": "Holy Week",
+   "start": "2028-04-10",
+   "end": "2028-04-15"
+  },
+  {
+   "kind": "fast_free",
+   "name": "Fast-free: Bright Week",
+   "start": "2028-04-16",
+   "end": "2028-04-22"
+  },
+  {
+   "kind": "fast_free",
+   "name": "Fast-free: Week after Pentecost",
+   "start": "2028-06-04",
+   "end": "2028-06-10"
+  },
+  {
+   "kind": "season",
+   "name": "Apostles' Fast",
+   "start": "2028-06-12",
+   "end": "2028-06-28"
+  },
+  {
+   "kind": "season",
+   "name": "Dormition Fast",
+   "start": "2028-08-01",
+   "end": "2028-08-14"
+  },
+  {
+   "kind": "season",
+   "name": "Nativity Fast",
+   "start": "2028-11-15",
+   "end": "2028-12-24"
+  },
+  {
+   "kind": "fast_free",
+   "name": "Fast-free: Nativity to Theophany",
+   "start": "2028-12-25",
+   "end": "2028-12-31"
   }
  ],
  "days": {
-  "2026-01-05": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-07": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-09": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-14": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-16": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-21": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-23": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-28": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-01-30": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-11": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-13": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-16": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-17": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-18": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-19": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-20": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-21": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-22": {
-   "level": "dairy",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-23": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-24": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-25": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-26": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-27": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-02-28": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-01": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-02": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-03": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-04": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-05": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-06": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-07": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-08": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-09": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-10": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-11": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-12": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-13": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-14": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-15": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-16": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-17": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-18": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-19": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-20": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-21": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-22": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-23": {
-   "level": "wine",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-24": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-25": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-26": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-27": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-28": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-29": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-30": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-03-31": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-01": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-02": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-03": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-04": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-05": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-06": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-07": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-08": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-09": {
-   "level": "wine",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-10": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-04-11": {
-   "level": "wine",
-   "source": "antiochian_pdf"
-  },
-  "2026-05-22": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-05-27": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-05-29": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-08": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-09": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-10": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-11": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-12": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-13": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-14": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-15": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-16": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-17": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-18": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-19": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-20": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-21": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-22": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-23": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-24": {
-   "level": "wine_oil",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-25": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-26": {
-   "level": "strict",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-27": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-06-28": {
-   "level": "fish",
-   "source": "antiochian_pdf"
-  },
-  "2026-07-01": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-07-03": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-07-08": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-07-10": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-07-15": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-07-17": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-07-22": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-07-24": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-07-29": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-07-31": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-01": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-08-02": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-08-03": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-04": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-05": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-06": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-08-07": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-08": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-08-09": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-08-10": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-11": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-12": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-13": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-14": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-19": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-21": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-26": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-28": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-08-29": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-09-02": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-04": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-09": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-09-11": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-14": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-16": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-18": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-23": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-09-25": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-09-30": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-02": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-07": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-09": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-14": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-16": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-21": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-23": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-10-28": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-10-30": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-04": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-06": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-11": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-11-13": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-11-15": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-16": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-17": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-18": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-19": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-20": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-21": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-22": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-23": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-24": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-25": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-11-26": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-27": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-11-28": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-29": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-11-30": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-01": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-02": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-03": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-04": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-05": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-06": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-07": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-08": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-09": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-10": {
-   "level": "fish",
-   "source": "antiochian_daily"
-  },
-  "2026-12-11": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-12": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-13": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-14": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-15": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-16": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-17": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-18": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-19": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-20": {
-   "level": "wine_oil",
-   "source": "antiochian_daily"
-  },
-  "2026-12-21": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-22": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-23": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
-  "2026-12-24": {
-   "level": "strict",
-   "source": "antiochian_daily"
-  },
   "2027-01-05": {
    "level": "strict",
    "source": "antiochian_daily"
@@ -950,7 +222,7 @@
   },
   "2027-01-22": {
    "level": "wine_oil",
-   "source": "antiochian_pdf"
+   "source": "antiochian_daily"
   },
   "2027-01-27": {
    "level": "wine_oil",
@@ -1595,6 +867,754 @@
   "2027-12-24": {
    "level": "strict",
    "source": "antiochian_pdf"
+  },
+  "2028-01-05": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-01-07": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-01-12": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-01-14": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-01-19": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-01-21": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-01-26": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-01-28": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-02-02": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-02-04": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-02-16": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-02-18": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-02-21": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-22": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-23": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-24": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-25": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-26": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-27": {
+   "level": "dairy",
+   "source": "orthocal"
+  },
+  "2028-02-28": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-02-29": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-01": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-02": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-03": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-04": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-05": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-06": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-07": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-08": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-09": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-10": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-11": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-12": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-13": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-15": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-16": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-17": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-18": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-19": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-20": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-21": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-22": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-23": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-24": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-25": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-03-26": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-27": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-28": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-29": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-03-30": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-03-31": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-01": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-04-02": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-04-03": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-04": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-05": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-06": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-07": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-08": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-04-09": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-04-10": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-11": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-12": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-13": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-04-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-04-15": {
+   "level": "wine",
+   "source": "orthocal"
+  },
+  "2028-04-26": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-04-28": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-03": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-05": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-10": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-05-12": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-17": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-19": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-24": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-05-26": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-05-31": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-06-02": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-06-12": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-13": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-06-15": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-16": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-06-17": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-18": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-19": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-20": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-21": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-06-22": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-23": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-06-24": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-25": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-26": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-27": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-06-28": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-06-30": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-07-05": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-07": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-12": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-19": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-21": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-07-26": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-07-28": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-01": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-02": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-03": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-04": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-05": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-08-06": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-08-07": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-08": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-09": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-10": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-11": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-12": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-08-13": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-08-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-16": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-18": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-23": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-25": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-29": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-08-30": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-09-01": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-09-06": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-09-08": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-09-13": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-09-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-09-15": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-09-20": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-09-22": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-09-27": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-09-29": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-04": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-06": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-10-11": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-13": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-18": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-20": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-25": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-10-27": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-01": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-11-03": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-08": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-11-10": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-15": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-16": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-17": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-18": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-19": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-20": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-21": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-22": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-23": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-24": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-25": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-26": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-27": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-28": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-11-29": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-11-30": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-01": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-02": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-03": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-04": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-05": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-06": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-07": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-08": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-09": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-10": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-11": {
+   "level": "fish",
+   "source": "orthocal"
+  },
+  "2028-12-12": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-13": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-14": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-15": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-16": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-17": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-18": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-19": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-20": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-21": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-22": {
+   "level": "strict",
+   "source": "orthocal"
+  },
+  "2028-12-23": {
+   "level": "wine_oil",
+   "source": "orthocal"
+  },
+  "2028-12-24": {
+   "level": "wine_oil",
+   "source": "orthocal"
   }
  },
  "sources": {

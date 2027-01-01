@@ -1,7 +1,6 @@
 {
  "version": 1,
  "days": {
-  "2026-07-01": [],
   "2026-07-02": [],
   "2026-07-03": [
    {
@@ -418,7 +417,7 @@
   "2027-01-21": [],
   "2027-01-22": [
    {
-    "commemoration": "Holy Martyr Anastasius of Persia",
+    "commemoration": "The Righteous Martyr Anastasius of Persia",
     "newadvent_url": "https://www.newadvent.org/cathen/01455c.htm",
     "title": "Monastic Martyr Anastasius the Persian",
     "url": "https://www.oca.org/saints/lives/2027/01/22/100263-monastic-martyr-anastasius-the-persian",
@@ -806,6 +805,17 @@
   "2027-06-29": [],
   "2027-06-30": [],
   "2027-07-01": [],
-  "2027-07-02": []
+  "2027-07-02": [],
+  "2027-07-03": [
+   {
+    "commemoration": "Anatolius, Patriarch of Constantinople",
+    "newadvent_url": "https://www.newadvent.org/cathen/01457d.htm",
+    "title": "Saint Anatolius, Patriarch of Constantinople",
+    "url": "https://www.oca.org/saints/lives/2027/07/03/101890-saint-anatolius-patriarch-of-constantinople",
+    "source": "OCA",
+    "excerpt": "Saint Anatolius, Patriarch of Constantinople, was born at Alexandria in the second half of the fourth century, at a time when many representatives of illustrious Byzantine families ardently strove to serve the Church of Christ armed with Greek philosophic wisdom. Having studied philosophy, Saint Anatolius was ordained a deacon by Saint Cyril of Alexandria (January 18).",
+    "more": "Saint Anatolius, Patriarch of Constantinople, was born at Alexandria in the second half of the fourth century, at a time when many representatives of illustrious Byzantine families ardently strove to serve the Church of Christ armed with Greek philosophic wisdom. Having studied philosophy, Saint Anatolius was ordained a deacon by Saint Cyril of Alexandria (January 18). Anatolius was present at the Third Ecumenical Council at Ephesus in the year 431 (September 9), at which the holy Fathers condemned the false teaching of Nestorius.\n\nSaint Anatolius remained a deacon at Alexandria after the death of Saint Cyril (+ 444), when the See of Constantinople was occupied by Dioscorus, a supporter of the heresy being spread by Eutyches, which said that the Divine nature in Christ had fully swallowed up and absorbed His human nature. This false teaching undermined the very basis of the Church’s teaching about the salvation and redemption of humankind [trans. note: Since “what is not assumed is not saved”, if Christ has only a Divine nature and not a human nature, then the salvation of humankind, and even the Incarnation of Christ would be rendered heretically docetic]. In the year 449 Dioscorus and his followers convened a heretical “Robber Council” at Ephesus, having received also the support of the emperor. The great advocate of Orthodoxy, Saint Flavian, the Patriarch of Constantinople, was deposed.\n\nElected to the See of Constantinople, Saint Anatolius zealously set about restoring the purity of Orthodoxy. In 450, at a local Council in Constantinople, Saint Anatolius condemned the heresy of Eutyches and Dioscorus. Having died in exile, the confessor Flavian was numbered among the saints and his relics were transferred to the capital.\n\nIn the following year, 451, with the active participation of Patriarch Anatolius, the Fourth Ecumenical Council was convened at Chalcedon. The Fathers of the Chalcedon Council affirmed the dogma about the worship of the Lord Jesus Christ, “perfect in divinity and perfect in humanity, true God and true man, made known in two natures without mingling, without change, indivisibly, inseparably” (Greek: “asynkhutos, atreptos, adiairetos, akhoristos”).\n\nAfter a life of constant struggle against heresy and for truth, Patriarch Anatolius died in the year 458.\n\nAmong the canons enacted was the 28th Canon of the Fourth Ecumenical Council stating that the See of Constantinople is equal to the throne of Old Rome. The churches of Asia Minor, Greece and the Black Sea region, and all new churches that might arise in these regions were placed under the jurisdiction of the Patriarch of Constantinople, in accord with the 28th Canon.\n\nSaint Anatolius also made a large contribution to the literary treasury of the Orthodox Church. He composed liturgical hymns for Sundays, for certain Feasts of the Lord (the Nativity and the Theophany of Christ), for the martyrs ( Saint Panteleimon the Healer, Saint George the Victory-Bearer, Saint Demetrius of Thessalonica). In the service books they are designated simply as “Anatolian” verses."
+   }
+  ]
  }
 }
