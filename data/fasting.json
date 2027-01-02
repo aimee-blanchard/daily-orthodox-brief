@@ -1,17 +1,17 @@
 {
- "generated_at": "2027-01-01T12:43:16.630037-06:00",
+ "generated_at": "2027-01-02T05:19:05.730742-06:00",
  "years": {
   "2027": {
    "source": "antiochian_pdf",
    "provisional": false,
    "url": "https://antiochianprodsa.blob.core.windows.net/liturgicalinstructions/2027%20Fasting%20Calendar.pdf",
-   "fetched_at": "2027-01-01T12:43:16.630037-06:00"
+   "fetched_at": "2027-01-02T05:19:05.730742-06:00"
   },
   "2028": {
    "source": "orthocal",
    "provisional": true,
    "url": "https://orthocal.info/api/greek/gregorian/",
-   "fetched_at": "2027-01-01T12:43:16.630037-06:00"
+   "fetched_at": "2027-01-02T05:19:05.730742-06:00"
   }
  },
  "levels": {

@@ -1,0 +1,51 @@
+{
+  "date": "2027-07-04",
+  "liturgical": {
+    "status": "ok",
+    "source": "antiochian",
+    "feasts": [
+      "2Nd Sunday of Matthew"
+    ],
+    "saints": [
+      "2Nd Sunday of Matthew",
+      "Andrew of Crete Author of the Great Canon",
+      "Martha",
+      "Mother of St. Symeon Stylites the Younger",
+      "Asclepias the Wonderworker",
+      "Michael Choniates",
+      "Metropolitan of Athens"
+    ],
+    "summary_title": "2Nd Sunday of Matthew, Andrew of Crete Author of the Great Canon, Martha, Mother of St. Symeon Stylites the Younger, Asclepias the Wonderworker, Michael Choniates, Metropolitan of Athens",
+    "stories": [],
+    "fasting": null,
+    "readings": [
+      {
+        "display": "St. Paul's Letter to the Romans 2:10-16",
+        "text": "Brethren, glory and honor and peace for every one who does good, the Jew first and also the Greek. For God shows no partiality. All who have sinned without the law will also perish without the law, and all who have sinned under the law will be judged by the law. For it is not the hearers of the law who are righteous before God, but the doers of the law who will be justified. When Gentiles who have not the law do by nature what the law requires, they are a law to themselves, even though they do not have the law. They show that what the law requires is written on their hearts, while their conscience also bears witness and their conflicting thoughts accuse or perhaps excuse them on that day when, according to my gospel, God judges the secrets of men by Christ Jesus."
+      },
+      {
+        "display": "Matthew 4:18-23",
+        "text": "At that time, as Jesus walked by the Sea of Galilee, he saw two brothers, Simon who is called Peter and Andrew his brother, casting a net into the sea; for they were fishermen. And he said to them, \"Follow me, and I will make you fishers of men.\" Immediately they left their nets and followed him. And going on from there he saw two other brothers, James the son of Zebedee and John his brother, in the boat with Zebedee their father, mending their nets, and he called them. Immediately they left their boat and their father, and followed him. And he went about all Galilee, teaching in their synagogues and preaching the gospel of the kingdom and healing every disease and every infirmity among the people."
+      }
+    ],
+    "service_texts": [],
+    "synaxarion": null,
+    "great_feast": null,
+    "newadvent": [],
+    "newadvent_version": 3
+  },
+  "events": [
+    {
+      "title": "Matins (Orthros)",
+      "start": "2027-07-04 09:00:00",
+      "end": "2027-07-04 10:00:00",
+      "url": "https://www.constantinehelen.com/event/matins-orthros/2027-07-04/"
+    },
+    {
+      "title": "Divine Liturgy",
+      "start": "2027-07-04 10:00:00",
+      "end": "2027-07-04 11:30:00",
+      "url": "https://www.constantinehelen.com/event/divine-liturgy/2027-07-04/"
+    }
+  ]
+}
